@@ -118,3 +118,4 @@ AddPackage --foreign shellcheck-bin # Shell script analysis tool (binary release
 
 ## Misc
 AddPackage actionlint # Static checker for GitHub Actions workflow files
+AddPackage tombi # TOML Formatter / Linter / Language Server
