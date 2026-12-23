@@ -2,7 +2,9 @@
 
 # shellcheck disable=SC2064,SC2086
 
+set -o errexit
 set -o nounset
+set -o pipefail
 
 puts() {
   echo "-- [${2:-}] ${1:-}"
@@ -71,17 +73,29 @@ generate_ssh_key() {
   puts 'Generated' 'SSH key'
 }
 
+install_paru() (
+  puts 'Installing' 'Paru'
+  temp_dir=$(mktemp --directory)
+  trap 'rm --recursive --force "$temp_dir"' EXIT
+  trap 'exit 1' HUP INT TERM PIPE
+  sudo pacman --sync --needed --noconfirm base-devel git
+  cd "$temp_dir"
+  git clone https://aur.archlinux.org/paru-bin.git
+  cd paru-bin
+  makepkg --syncdeps --install --noconfirm
+  puts 'Installed' 'Paru'
+)
+
 install_aconfmgr() (
   puts 'Installing' 'aconfmgr'
   temp_dir=$(mktemp --directory)
-  trap "rm --recursive --force $temp_dir; exit" HUP INT TERM PIPE EXIT
-  cd "$temp_dir" || exit 4
-  sudo pacman --sync --noconfirm git
+  trap 'rm --recursive --force "$temp_dir"' EXIT
+  trap 'exit 1' HUP INT TERM PIPE
+  sudo pacman --sync --needed --noconfirm base-devel git
+  cd "$temp_dir"
   git clone https://aur.archlinux.org/aconfmgr-git.git
-  cd aconfmgr-git || exit 5
-  makepkg --syncdeps
-  sudo pacman --upgrade --noconfirm ./aconfmgr-*.pkg.tar.zst
-  aconfmgr --config config check
+  cd aconfmgr-git
+  makepkg --syncdeps --install --noconfirm
   puts 'Installed' 'aconfmgr'
 )
 
@@ -124,7 +138,9 @@ main() {
   sudo pacman --sync --refresh --refresh
 
   generate_locale
+  install_paru
   install_aconfmgr
+  aconfmgr --config config check
   update_repo_remote
 
   sudo pacman --sync --noconfirm just
