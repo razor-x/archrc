@@ -20,6 +20,9 @@ format:
 
 check:
     shfmt --diff bootstrap.sh config/*.sh
-    shellcheck bootstrap.sh
+    for file in bootstrap.sh config/*.sh; do bash -n "$file" || exit 1; done
+    shellcheck --shell=bash bootstrap.sh config/*.sh
     just --fmt --check
+
+check-config:
     aconfmgr --config config check
