@@ -10,7 +10,7 @@ function SystemdEnable() {
   local unit=$1
   mkdir --parents "$tmp_dir"/systemd
   touch "$tmp_dir/systemd/enable-units"
-  printf "%s\n" "$unit" >> "$tmp_dir/systemd/enable-units"
+  printf "%s\n" "$unit" >>"$tmp_dir/systemd/enable-units"
 }
 
 # SystemdDisable
@@ -21,5 +21,5 @@ function SystemdDisable() {
   local unit=$1
   mkdir --parents "$tmp_dir"/systemd
   touch "$tmp_dir/systemd/disable-units"
-  printf "%s\n" "$unit" >> "$tmp_dir/systemd/disable-units"
+  printf "%s\n" "$unit" >>"$tmp_dir/systemd/disable-units"
 }

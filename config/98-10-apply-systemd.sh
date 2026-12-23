@@ -9,7 +9,7 @@ if [[ -f "$tmp_dir/systemd/enable-units" ]]; then
     else
       echo "Unit not found: $unit"
     fi
-  done < "$tmp_dir"/systemd/enable-units
+  done <"$tmp_dir"/systemd/enable-units
 fi
 
 if [[ -f "$tmp_dir/systemd/disable-units" ]]; then
@@ -17,5 +17,5 @@ if [[ -f "$tmp_dir/systemd/disable-units" ]]; then
     if systemctl cat "$unit" &>/dev/null; then
       sudo systemctl disable "$unit"
     fi
-  done < "$tmp_dir"/systemd/disable-units
+  done <"$tmp_dir"/systemd/disable-units
 fi
