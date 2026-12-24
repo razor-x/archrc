@@ -1,0 +1,26 @@
+# Repository guide
+
+## aconfmgr source
+
+- Treat `config/` as authoritative.
+  Inspect and edit managed files under `config/files/`, not on the running system.
+  Check the matching `CopyFile` or `CopyFileTo` declaration for the target path,
+  file mode, and any hostname-specific source.
+- Treat `config/99-unsorted.sh` as pending review.
+  Put new declarations in the numbered script for the relevant topic.
+  When sorting saved changes, move each reviewed entry to its section and
+  leave unrelated entries alone.
+- Before changing systemd units, read "Managing systemd units" in `README.md`.
+  To disable a unit, replace `SystemdEnable` with `SystemdDisable` rather
+  than deleting the declaration.
+
+## Workflow
+
+- Inspect comparable declarations before editing and follow their conventions.
+  Use long CLI flags when available.
+- Run `just format` and `just check` for shell scripts and the justfile.
+  For aconfmgr changes, also run `just check-config` when available.
+  Report any failures or skipped checks.
+- Leave `just save`, `just apply`, and `bootstrap.sh` to the user.
+  Even `just save` refreshes the system package databases and can write
+  unrelated host changes into the repository.
