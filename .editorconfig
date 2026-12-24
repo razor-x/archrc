@@ -8,6 +8,9 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
+[justfile]
+indent_size = 4
+
 [*.sh]
 shell_variant = bash
 keep_padding = true
