@@ -45,8 +45,8 @@ patch_loader_entry() {
 
 initialize_pacman_keyring() {
   puts 'Initializing' 'Keyring'
-  pacman-key --init
-  pacman-key --populate archlinux
+  sudo pacman-key --init
+  sudo pacman-key --populate archlinux
   puts 'Initialized' 'Keyring'
 }
 
