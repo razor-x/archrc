@@ -15,13 +15,15 @@ apply:
     fish --command fish_update_completions
 
 format:
-    shfmt --write bootstrap.sh config/*.sh
+    shfmt --write bootstrap.sh provision.sh config/*.sh
     just --fmt
 
 check:
-    shfmt --diff bootstrap.sh config/*.sh
-    for file in bootstrap.sh config/*.sh; do bash -n "$file" || exit 1; done
-    shellcheck --shell=bash bootstrap.sh config/*.sh
+    shfmt --diff bootstrap.sh provision.sh config/*.sh
+    for file in bootstrap.sh provision.sh config/*.sh; do \
+        bash -n "$file" || exit 1; \
+    done
+    shellcheck --shell=bash bootstrap.sh provision.sh config/*.sh
     just --fmt --check
 
 check-config:

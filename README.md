@@ -49,57 +49,43 @@ and `SystemdDisable` to disable systemd units.
 
 ## Bootstrapping a new Arch Linux system
 
-### Add the new system to this configuration
-
-Before starting, commit a new loader entry to
-`boot/loader/entries/arch.<hostname>.conf`.
-Leave a placeholder for the root partition UUID so the bootstrapping script
-can replace it later, e.g.,
+Boot the Arch Linux ISO in UEFI mode and connect to the internet.
+Download the provisioning script as root:
 
 ```
-title Arch Linux
-linux /vmlinuz-linux
-initrd /initramfs-linux.img
-options root=UUID=__UUID__ rw
+# curl -fLO https://github.com/razor-x/archrc/raw/main/provision.sh
 ```
 
-After bootstrapping, some files will be added and updated in the locally cloned repo.
-Commit and push them back once git is fully configured and authorized.
+### Use an entire disk
 
-### First boot into live environment
-
-#### Set the Hardware clock
-
-Check that the time is synchronized with NTP
+For a fresh installation on a dedicated disk, run:
 
 ```
-# timedatectl
+# bash provision.sh
 ```
 
-Set the hardware clock to UTC
+Enter the hostname, username and target disk when prompted.
+Check the disk model, serial number and size before confirming.
+**Confirmation erases all partitions on the selected disk.**
+The script creates a 2 GiB EFI system partition,
+4 GiB of swap and an ext4 root partition using the remaining space.
 
-```
-# hwclock --systohc --utc
-```
+Continue with [Bootstrap archrc](#bootstrap-archrc) when prompted.
 
-#### Update the mirrorlist
+### Create partitions manually
 
-```
-# reflector -l 5 -c US -p https --sort rate --save /etc/pacman.d/mirrorlist
-# pacman -Syy
-```
+To choose your own layout,
+prepare the filesystems before running `provision.sh`.
+The following VirtualBox example uses `/dev/sda`.
+Check the device names with `lsblk` before partitioning or formatting.
 
-### Prepare the partitions and file systems
-
-#### Virtualbox
-
-Open gdisk
+Open `gdisk`:
 
 ```
 # gdisk /dev/sda
 ```
 
-Setup a partition table similar to
+Create a GPT partition table similar to this one:
 
 ```
 Number  Start (sector)    End (sector)  Size       Code  Name
@@ -124,112 +110,43 @@ Mount the partitions
 # swapon /dev/sda2
 ```
 
-### Install the base system
+With root at `/mnt` and the FAT32 EFI partition at `/mnt/boot`, run:
 
 ```
-# pacstrap -K /mnt base base-devel linux linux-firmware git inetutils
+# bash provision.sh --mounted
 ```
 
-Save the fstab to the installed system
+This skips partitioning, formatting, mounting and swap activation.
+`genfstab` records the mounted filesystems and active swap in `/etc/fstab`.
 
-```
-# genfstab -U /mnt >> /mnt/etc/fstab
-```
+### Bootstrap archrc
 
-Create link to systemd-resolved stub resolver
-
-```
-# ln -sf ../run/systemd/resolve/stub-resolv.conf /mnt/etc/resolv.conf
-```
-
-Install systemd-boot to the ESP
-
-```
-# arch-chroot -S /mnt bootctl install
-```
-
-Enter arch-chroot
-
-```
-# arch-chroot /mnt
-```
-
-### Configure the installed system
-
-#### Set the hostname
-
-```
-# hostname <hostname>
-```
-
-#### Set the root passwd
-
-```
-# passwd
-```
-
-#### Setup non-root user
-
-Clone this repo
-
-```
-# git clone https://github.com/razor-x/archrc.git /root/archrc
-```
-
-Manually install the `sudoers` file
-
-```
-# cp /root/archrc/config/files/etc/sudoers /etc
-# rm -rf /root/archrc
-```
-
-Create the non-root user
-
-```
-# useradd -m -G wheel razorx
-# passwd razorx
-```
-
-Switch to the new user
-
-```
-# su -l razorx
-```
-
-#### Bootstrap archrc
-
-Clone this repo
-
-```
-$ mkdir ~/config
-$ cd ~/config
-$ git clone https://github.com/razor-x/archrc.git
-$ cd archrc
-```
-
-Bootstrap the dependencies for archrc
+Both paths install the base system and systemd-boot.
+Set the root and user passwords when prompted.
+The script opens a shell as the new user in `~/config/archrc` inside the chroot.
+Run both commands before rebooting:
 
 ```
 $ ./bootstrap.sh
-```
-
-Install configuration and packages
-
-```
 $ just apply
 ```
 
-#### Reboot into your new Arch Linux system!
+`bootstrap.sh` saves the host's `fstab`.
+It uses the root filesystem UUID to generate the loader entry.
+Once Git is configured and authorized,
+commit and push the changes from the local clone.
+
+### Reboot into the new system
 
 > [!TIP]
-> For systems with wireless cards, ensure `iwctl` will be available on first boot
+> For Wi-Fi, install `iwd` so `iwctl` is available on first boot:
+>
 > ```
 > $ sudo pacman -S iwd
 > ```
 
 ```
 $ exit
-# exit
 # reboot
 ```
 

@@ -18,6 +18,8 @@
 
 - Inspect comparable declarations before editing and follow their conventions.
   Use long CLI flags when available.
+- Manually wrap shell commands at 80 columns in scripts and the justfile.
+  `shfmt` does not wrap long lines.
 - Run `just format` and `just check` for shell scripts and the justfile.
   For aconfmgr changes, also run `just check-config` when available.
   Report any failures or skipped checks.

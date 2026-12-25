@@ -23,7 +23,8 @@ set_clock() {
   puts 'Set' 'Hardware clock'
 
   puts 'Setting' 'Time zone'
-  sudo ln --symbolic --force /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
+  sudo ln --symbolic --force \
+    /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
   puts 'Set' 'Time zone'
 }
 
@@ -34,13 +35,20 @@ copy_fstab() {
   puts 'Saved' 'fstab'
 }
 
-patch_loader_entry() {
-  puts 'Patch' 'Arch loader entry'
-  root_uuid="$(cat /etc/fstab | grep --only-matching --perl-regexp 'UUID=\K\S+(?=\s+/\s)')"
-  hostname="$(uname --nodename)"
-  sed --in-place \
-    "s/__UUID__/$root_uuid/g" "config/files/boot/loader/entries/arch.${hostname,,}.conf"
-  puts 'Patched' 'Arch loader entry'
+generate_loader_entry() {
+  local root entry
+  puts 'Generate' 'Arch loader entry'
+  root=$(findmnt --fstab --mountpoint / --noheadings --output SOURCE)
+  if [[ ! $root =~ ^UUID=[[:xdigit:]-]+$ ]]; then
+    echo 'Expected a root filesystem UUID in /etc/fstab' >&2
+    exit 1
+  fi
+  entry="config/files/boot/loader/entries/arch.${hostname,,}.conf"
+  if [[ ! -f $entry ]]; then
+    cp config/files/boot/loader/entries/arch.conf.in "$entry"
+  fi
+  sed --in-place "s/root=UUID=[^[:space:]]*/root=$root/" "$entry"
+  puts 'Generated' 'Arch loader entry'
 }
 
 initialize_pacman_keyring() {
@@ -123,7 +131,7 @@ main() {
   set_clock
 
   copy_fstab
-  patch_loader_entry
+  generate_loader_entry
 
   initialize_pacman_keyring
 
