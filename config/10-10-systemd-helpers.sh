@@ -1,23 +1,15 @@
 #!/bin/bash
 
-# SystemdEnable
-#
-# Enable a systemd unit file.
 function SystemdEnable() {
-  [[ $# -ne 1 ]] && FatalError "Expected 1 arguments, got $#."
-  local unit=$1
-  mkdir --parents "${tmp_dir:?}"/systemd
-  touch "$tmp_dir/systemd/enable-units"
-  printf "%s\n" "$unit" >>"$tmp_dir/systemd/enable-units"
+  [[ $# -ne 1 ]] && FatalError "Expected 1 argument, got $#."
+  if [[ -n ${ARCHRC_SYSTEMD_DIR:-} ]]; then
+    printf '%s\n' "$1" >>"$ARCHRC_SYSTEMD_DIR/enable"
+  fi
 }
 
-# SystemdDisable
-#
-# Disable a systemd unit file.
 function SystemdDisable() {
-  [[ $# -ne 1 ]] && FatalError "Expected 1 arguments, got $#."
-  local unit=$1
-  mkdir --parents "${tmp_dir:?}"/systemd
-  touch "$tmp_dir/systemd/disable-units"
-  printf "%s\n" "$unit" >>"$tmp_dir/systemd/disable-units"
+  [[ $# -ne 1 ]] && FatalError "Expected 1 argument, got $#."
+  if [[ -n ${ARCHRC_SYSTEMD_DIR:-} ]]; then
+    printf '%s\n' "$1" >>"$ARCHRC_SYSTEMD_DIR/disable"
+  fi
 }
