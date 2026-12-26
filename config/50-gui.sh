@@ -16,6 +16,10 @@ AddPackage mangowm # Lightweight, feature rich modern wayland compositor
 AddPackage sway # Tiling Wayland compositor and replacement for the i3 window manager
 AddPackage polkit # Application development toolkit for controlling system-wide privileges
 
+# Fonts
+
+AddPackage noto-fonts # Google Noto TTF fonts
+
 # Applications
 
 AddPackage firefox # Fast, Private & Safe Web Browser
