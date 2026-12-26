@@ -2,7 +2,6 @@
 
 set -o errexit -o nounset -o pipefail
 
-readonly REPO_URL='git@github.com:razor-x/archrc.git'
 readonly TIMEZONE='America/Los_Angeles'
 
 log() {
@@ -100,12 +99,6 @@ install_aur_package() (
   log 'Installed' "$package"
 )
 
-update_repo_remote() (
-  log 'Update' 'Repository remote URL'
-  git remote set-url origin "$REPO_URL"
-  log 'Updated' 'Repository remote URL'
-)
-
 main() {
   local hostname privkey
 
@@ -145,7 +138,6 @@ main() {
   install_aur_package paru-bin
   install_aur_package aconfmgr-git
   aconfmgr --config config check
-  update_repo_remote
 
   sudo pacman --sync --noconfirm just
 
