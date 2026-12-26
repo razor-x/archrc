@@ -49,6 +49,10 @@ and `SystemdDisable` to disable systemd units.
 
 ## Bootstrapping a new Arch Linux system
 
+For VirtualBox, run `./make-vm.sh VM_NAME` on the host to create a VM.
+The script attaches the latest dated Arch Linux x86_64 ISO from `media/`
+under the default VirtualBox machine folder.
+
 Boot the Arch Linux ISO in UEFI mode and connect to the internet.
 Download the provisioning script as root:
 
