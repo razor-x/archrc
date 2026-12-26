@@ -1,88 +1,88 @@
 #!/bin/bash
 
-# shellcheck disable=SC2064,SC2086
-
 set -o errexit
 set -o nounset
 set -o pipefail
 
-puts() {
+log() {
   echo "-- [${2:-}] ${1:-}"
 }
 
+die() {
+  log "$1" 'Error' >&2
+  exit "${2:-1}"
+}
+
 set_hostname() {
-  hostname="$(uname --nodename)"
-  puts 'Setting' 'Hostname'
+  local hostname=$1
+  log 'Setting' 'Hostname'
   echo "$hostname" | sudo tee /etc/hostname
-  puts 'Set' 'Hostname'
+  log 'Set' 'Hostname'
 }
 
 set_clock() {
-  puts 'Setting' 'Hardware clock'
+  log 'Setting' 'Hardware clock'
   sudo hwclock --systohc
-  puts 'Set' 'Hardware clock'
+  log 'Set' 'Hardware clock'
 
-  puts 'Setting' 'Time zone'
+  log 'Setting' 'Time zone'
   sudo ln --symbolic --force \
     /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
-  puts 'Set' 'Time zone'
+  log 'Set' 'Time zone'
 }
 
 copy_fstab() {
-  puts 'Save' 'fstab'
-  hostname="$(uname --nodename)"
+  local hostname=$1
+  log 'Save' 'fstab'
   cp /etc/fstab "config/files/etc/fstab.${hostname,,}"
-  puts 'Saved' 'fstab'
+  log 'Saved' 'fstab'
 }
 
 generate_loader_entry() {
-  local root entry
-  puts 'Generate' 'Arch loader entry'
+  local hostname=$1 root entry
+  log 'Generate' 'Arch loader entry'
   root=$(findmnt --fstab --mountpoint / --noheadings --output SOURCE)
   if [[ ! $root =~ ^UUID=[[:xdigit:]-]+$ ]]; then
-    echo 'Expected a root filesystem UUID in /etc/fstab' >&2
-    exit 1
+    die 'Expected a root filesystem UUID in /etc/fstab'
   fi
   entry="config/files/boot/loader/entries/arch.${hostname,,}.conf"
   if [[ ! -f $entry ]]; then
     cp config/files/boot/loader/entries/arch.conf.in "$entry"
   fi
   sed --in-place "s/root=UUID=[^[:space:]]*/root=$root/" "$entry"
-  puts 'Generated' 'Arch loader entry'
+  log 'Generated' 'Arch loader entry'
 }
 
 initialize_pacman_keyring() {
-  puts 'Initializing' 'Keyring'
+  log 'Initializing' 'Keyring'
   sudo pacman-key --init
   sudo pacman-key --populate archlinux
-  puts 'Initialized' 'Keyring'
+  log 'Initialized' 'Keyring'
 }
 
 generate_locale() {
-  puts 'Generating' 'Locale'
+  log 'Generating' 'Locale'
   sudo cp config/files/etc/locale.conf /etc/locale.conf
   sudo cp config/files/etc/locale.gen /etc/locale.gen
   sudo locale-gen
   export "$(cat /etc/locale.conf)"
-  puts 'Generated' 'Locale'
+  log 'Generated' 'Locale'
 }
 
 generate_ssh_key() {
-  privkey="${1:-}"
+  local privkey=${1:-}
+  [[ -n $privkey ]] || die 'Output path for SSH private key was empty' 3
+  local hostname=$2
 
-  if [[ -z "$privkey" ]]; then
-    echo 'Output path for SSH private key was empty'
-    exit 3
-  fi
-
-  puts 'Generating' 'SSH key'
+  log 'Generating' 'SSH key'
   ssh-keygen -t ed25519 -f "$privkey" -N "" -C \
-    "$(whoami)@$(uname --nodename)-$(date --iso-8601)"
-  puts 'Generated' 'SSH key'
+    "$(whoami)@$hostname-$(date --iso-8601)"
+  log 'Generated' 'SSH key'
 }
 
 install_paru() (
-  puts 'Installing' 'Paru'
+  local temp_dir
+  log 'Installing' 'Paru'
   temp_dir=$(mktemp --directory)
   trap 'rm --recursive --force "$temp_dir"' EXIT
   trap 'exit 1' HUP INT TERM PIPE
@@ -91,11 +91,12 @@ install_paru() (
   git clone https://aur.archlinux.org/paru-bin.git
   cd paru-bin
   makepkg --syncdeps --install --noconfirm
-  puts 'Installed' 'Paru'
+  log 'Installed' 'Paru'
 )
 
 install_aconfmgr() (
-  puts 'Installing' 'aconfmgr'
+  local temp_dir
+  log 'Installing' 'aconfmgr'
   temp_dir=$(mktemp --directory)
   trap 'rm --recursive --force "$temp_dir"' EXIT
   trap 'exit 1' HUP INT TERM PIPE
@@ -104,20 +105,18 @@ install_aconfmgr() (
   git clone https://aur.archlinux.org/aconfmgr-git.git
   cd aconfmgr-git
   makepkg --syncdeps --install --noconfirm
-  puts 'Installed' 'aconfmgr'
+  log 'Installed' 'aconfmgr'
 )
 
 update_repo_remote() (
-  puts 'Update' 'Repository remote URL'
+  log 'Update' 'Repository remote URL'
   git remote set-url origin 'git@github.com:razor-x/archrc.git'
-  puts 'Updated' 'Repository remote URL'
+  log 'Updated' 'Repository remote URL'
 )
 
 main() {
-  if [[ $EUID -eq 0 ]]; then
-    echo 'Must not run as root.'
-    exit 1
-  fi
+  local hostname privkey
+  [[ $EUID -ne 0 ]] || die 'Must not run as root.'
 
   echo '==== AUTHENTICATING FOR archrc ./bootstrap.sh ===='
   echo 'Authentication is required to bootstrap configuration.'
@@ -125,22 +124,23 @@ main() {
   sudo echo
   echo '==== AUTHENTICATING COMPLETE ===='
 
-  puts 'Bootstrapping' 'archrc'
+  log 'Bootstrapping' 'archrc'
 
-  set_hostname
+  hostname=$(uname --nodename)
+  set_hostname "$hostname"
   set_clock
 
-  copy_fstab
-  generate_loader_entry
+  copy_fstab "$hostname"
+  generate_loader_entry "$hostname"
 
   initialize_pacman_keyring
 
   privkey="$HOME/.ssh/id_ed25519"
   if [[ -f "$privkey" ]]; then
-    puts 'Skipping' 'SSH key generation'
+    log 'Skipping' 'SSH key generation'
   else
     sudo pacman --sync --noconfirm git openssh
-    generate_ssh_key $privkey
+    generate_ssh_key "$privkey" "$hostname"
   fi
 
   sudo pacman --sync --refresh --refresh
@@ -153,7 +153,7 @@ main() {
 
   sudo pacman --sync --noconfirm just
 
-  puts 'Bootstrapped' 'archrc'
+  log 'Bootstrapped' 'archrc'
 }
 
 main

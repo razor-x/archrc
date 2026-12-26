@@ -4,12 +4,12 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-puts() {
+log() {
   echo "-- [${2:-}] ${1:-}"
 }
 
 die() {
-  puts "$1" 'Error' >&2
+  log "$1" 'Error' >&2
   exit 1
 }
 
@@ -33,8 +33,8 @@ prepare_disk() {
   mounts=$(lsblk --noheadings --raw --output MOUNTPOINTS "$disk")
   [[ -z $mounts ]] || die 'The disk or one of its partitions is in use.'
   lsblk --output PATH,SIZE,MODEL,SERIAL,FSTYPE "$disk"
-  puts "All data on $disk will be erased." 'Warning'
-  puts '2 GiB EFI, 4 GiB swap, remaining space ext4 root.' 'New GPT'
+  log "All data on $disk will be erased." 'Warning'
+  log '2 GiB EFI, 4 GiB swap, remaining space ext4 root.' 'New GPT'
   read -r -p "Type 'erase $disk' to continue: " confirmation
   [[ $confirmation == "erase $disk" ]] || die 'Cancelled.'
 
@@ -60,6 +60,7 @@ EOF
 }
 
 install_system() {
+  local hostname=$1 username=$2
   pacstrap -K /mnt base base-devel linux linux-firmware git inetutils
   genfstab -U /mnt >/mnt/etc/fstab
   arch-chroot -S /mnt bootctl install
@@ -78,6 +79,7 @@ install_system() {
 }
 
 main() {
+  local hostname username
   [[ $EUID == 0 && -d /run/archiso && -d /sys/firmware/efi ]] ||
     die 'Run as root from the Arch ISO booted in UEFI mode.'
   [[ -t 0 ]] || die 'Run from an interactive terminal.'
@@ -105,8 +107,8 @@ main() {
   if (($# == 0)); then
     prepare_disk
   fi
-  install_system
-  puts 'Run ./bootstrap.sh and just apply before rebooting.' 'archrc'
+  install_system "$hostname" "$username"
+  log 'Run ./bootstrap.sh and just apply before rebooting.' 'archrc'
   exec arch-chroot /mnt su --login --session-command \
     'cd config/archrc && exec bash -i' "$username"
 }
