@@ -59,6 +59,12 @@ AddPackage tealdeer # A fast tldr client in Rust
 ## Language
 AddPackage dictd # Online dictionary client and server
 AddPackage --foreign wordnet-dictd # Wordnet dictd files
+cat >>"$(GetPackageOriginalFile dictd /etc/dict/dictd.conf)" <<'EOF'
+database wn {
+	data /usr/share/dictd/wn.dict.dz
+	index /usr/share/dictd/wn.index
+}
+EOF
 SystemdEnable dictd.service
 
 ## Data
