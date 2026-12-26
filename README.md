@@ -14,7 +14,7 @@ My Arch Linux configuration managed with [aconfmgr].
 
 Periodic maintenance consists of running
 
-```
+```console
 $ just save
 ```
 
@@ -24,7 +24,7 @@ The changes should be reviewed, sorted, documented, committed and pushed.
 
 After incorporating these changes, apply the system configuration
 
-```
+```console
 $ just apply
 ```
 
@@ -56,7 +56,7 @@ under the default VirtualBox machine folder.
 Boot the Arch Linux ISO in UEFI mode and connect to the internet.
 Download the provisioning script as root:
 
-```
+```console
 # curl -fLO https://github.com/razor-x/archrc/raw/main/provision.sh
 ```
 
@@ -64,7 +64,7 @@ Download the provisioning script as root:
 
 For a fresh installation on a dedicated disk, run:
 
-```
+```console
 # bash provision.sh
 ```
 
@@ -92,13 +92,13 @@ Check the device names with `lsblk` before partitioning or formatting.
 
 Open `gdisk`:
 
-```
+```console
 # gdisk /dev/sda
 ```
 
 Create a GPT partition table similar to this one:
 
-```
+```text
 Number  Start (sector)    End (sector)  Size       Code  Name
    1            2048         4196351   2.0 GiB     EF00  EFI system partition
    2         4196352        12584959   4.0 GiB     8200  Linux swap
@@ -107,7 +107,7 @@ Number  Start (sector)    End (sector)  Size       Code  Name
 
 Format the partitions
 
-```
+```console
 # mkfs.vfat -F 32 -n boot /dev/sda1
 # mkfs.ext4 -L root /dev/sda3
 # mkswap /dev/sda2
@@ -115,7 +115,7 @@ Format the partitions
 
 Mount the partitions
 
-```
+```console
 # mount -m /dev/sda3 /mnt
 # mount -m /dev/sda1 /mnt/boot
 # swapon /dev/sda2
@@ -123,7 +123,7 @@ Mount the partitions
 
 With root at `/mnt` and the FAT32 EFI partition at `/mnt/boot`, run:
 
-```
+```console
 # bash provision.sh --mounted
 ```
 
@@ -137,7 +137,7 @@ Set the root and user passwords when prompted.
 The script opens a shell as the new user in `~/config/archrc` inside the chroot.
 Run both commands before rebooting:
 
-```
+```console
 $ ./bootstrap.sh
 $ just apply
 ```
@@ -152,11 +152,11 @@ commit and push the changes from the local clone.
 > [!TIP]
 > For Wi-Fi, install `iwd` so `iwctl` is available on first boot:
 >
-> ```
+> ```console
 > $ sudo pacman -S iwd
 > ```
 
-```
+```console
 $ exit
 # reboot
 ```
