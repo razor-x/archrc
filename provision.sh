@@ -4,6 +4,11 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+readonly REPO_URL='https://github.com/razor-x/archrc.git'
+readonly MIRROR_COUNTRY='US'
+readonly EFI_SIZE='2GiB'
+readonly SWAP_SIZE='4GiB'
+
 log() {
   echo "-- [${2:-}] ${1:-}"
 }
@@ -19,8 +24,8 @@ prepare_live_system() {
     die 'Could not synchronize the clock. Check the network.'
   fi
   hwclock --systohc --utc
-  reflector --latest 5 --country US --protocol https --sort rate \
-    --save /etc/pacman.d/mirrorlist
+  reflector --latest 5 --country "$MIRROR_COUNTRY" --protocol https \
+    --sort rate --save /etc/pacman.d/mirrorlist
 }
 
 prepare_disk() {
@@ -38,7 +43,7 @@ prepare_disk() {
   fi
   lsblk --output PATH,SIZE,MODEL,SERIAL,FSTYPE "$disk"
   log "All data on $disk will be erased." 'Warning'
-  log '2 GiB EFI, 4 GiB swap, remaining space ext4 root.' 'New GPT'
+  log "$EFI_SIZE EFI, $SWAP_SIZE swap, remaining space ext4 root." 'New GPT'
   read -r -p "Type 'erase $disk' to continue: " confirmation
   if [[ $confirmation != "erase $disk" ]]; then
     die 'Cancelled.'
@@ -47,8 +52,8 @@ prepare_disk() {
   sfdisk --lock=yes --wipe=always --wipe-partitions=always "$disk" <<EOF
 label: gpt
 
-size=2GiB, type=uefi
-size=4GiB, type=swap
+size=$EFI_SIZE, type=uefi
+size=$SWAP_SIZE, type=swap
 type=linux
 EOF
   udevadm settle
@@ -77,7 +82,7 @@ install_system() {
   arch-chroot /mnt useradd --create-home --groups wheel "$username"
   arch-chroot /mnt passwd "$username"
   arch-chroot /mnt su --login --command \
-    'git clone https://github.com/razor-x/archrc.git config/archrc' "$username"
+    "$(printf 'git clone -- %q config/archrc' "$REPO_URL")" "$username"
   install -D --mode=0440 \
     "/mnt/home/$username/config/archrc/config/files/etc/sudoers.d/01_root" \
     /mnt/etc/sudoers.d/01_root

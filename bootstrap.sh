@@ -4,6 +4,9 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+readonly REPO_URL='git@github.com:razor-x/archrc.git'
+readonly TIMEZONE='America/Los_Angeles'
+
 log() {
   echo "-- [${2:-}] ${1:-}"
 }
@@ -26,8 +29,7 @@ set_clock() {
   log 'Set' 'Hardware clock'
 
   log 'Setting' 'Time zone'
-  sudo ln --symbolic --force \
-    /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
+  sudo ln --symbolic --force "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
   log 'Set' 'Time zone'
 }
 
@@ -97,7 +99,7 @@ install_aur_package() (
 
 update_repo_remote() (
   log 'Update' 'Repository remote URL'
-  git remote set-url origin 'git@github.com:razor-x/archrc.git'
+  git remote set-url origin "$REPO_URL"
   log 'Updated' 'Repository remote URL'
 )
 
