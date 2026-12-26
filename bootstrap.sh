@@ -1,8 +1,6 @@
 #!/bin/bash
 
-set -o errexit
-set -o nounset
-set -o pipefail
+set -o errexit -o nounset -o pipefail
 
 readonly REPO_URL='git@github.com:razor-x/archrc.git'
 readonly TIMEZONE='America/Los_Angeles'
