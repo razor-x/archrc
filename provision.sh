@@ -28,6 +28,7 @@ prepare_live_system() {
 
 prepare_disk() {
   local disk confirmation mounts prefix
+
   lsblk --nodeps --output PATH,SIZE,MODEL,SERIAL,TYPE --filter 'TYPE == "disk"'
   read -r -p 'Target disk (full path): ' disk
   if [[ $disk != /dev/* || $(lsblk --nodeps --noheadings --raw \
@@ -40,8 +41,10 @@ prepare_disk() {
     die 'The disk or one of its partitions is in use.'
   fi
   lsblk --output PATH,SIZE,MODEL,SERIAL,FSTYPE "$disk"
+
   log "All data on $disk will be erased." 'Warning'
   log "$EFI_SIZE EFI, $SWAP_SIZE swap, remaining space ext4 root." 'New GPT'
+
   read -r -p "Type 'erase $disk' to continue: " confirmation
   if [[ $confirmation != "erase $disk" ]]; then
     die 'Cancelled.'
@@ -54,6 +57,7 @@ size=$EFI_SIZE, type=uefi
 size=$SWAP_SIZE, type=swap
 type=linux
 EOF
+
   udevadm settle
 
   prefix=$disk
@@ -70,6 +74,7 @@ EOF
 
 install_system() {
   local hostname=$1 username=$2
+
   pacstrap -K /mnt base base-devel linux linux-firmware git inetutils
   genfstab -U /mnt >/mnt/etc/fstab
   arch-chroot -S /mnt bootctl install
@@ -89,16 +94,20 @@ install_system() {
 
 main() {
   local hostname username
+
   if [[ $EUID != 0 || ! -d /run/archiso || ! -d /sys/firmware/efi ]]; then
     die 'Run as root from the Arch ISO booted in UEFI mode.'
   fi
+
   if [[ ! -t 0 ]]; then
     die 'Run from an interactive terminal.'
   fi
+
   if ! curl --fail --silent --show-error --head --location --max-time 10 \
     "$REPO_URL" >/dev/null; then
     die 'Could not reach the internet. Check the network and system clock.'
   fi
+
   if (($# == 0)); then
     if mountpoint --quiet /mnt; then
       die '/mnt is already mounted. Use --mounted to keep your filesystems.'
@@ -121,6 +130,7 @@ main() {
   if [[ ! $hostname =~ ^[a-z0-9][a-z0-9-]{0,62}$ || $hostname == *- ]]; then
     die 'Use a lowercase hostname without a trailing hyphen.'
   fi
+
   read -r -p 'Username: ' username
   if [[ ! $username =~ ^[a-z_][a-z0-9_-]{0,31}$ || $username == root ]]; then
     die 'Enter a valid non-root username.'
