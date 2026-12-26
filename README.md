@@ -39,10 +39,23 @@ It warns when a unit to enable is missing and skips missing units to disable.
 
 ## Bootstrapping a new Arch Linux system
 
-For VirtualBox, run `just make-vm` on the host and enter a VM name.
-You can also pass the name directly with `just make-vm VM_NAME`.
-The script attaches the latest dated Arch Linux x86_64 ISO from `media/`
-under the default VirtualBox machine folder.
+### Create a KVM guest (optional)
+
+The VM uses UEFI, a 44 GiB qcow2 disk, user-mode NAT and a VirtIO GPU with VirGL.
+To manage it later, run `virt-manager --connect qemu:///session` as the same user.
+
+1. On an Arch host with KVM and OpenGL support, install the VM tools:
+
+```console
+$ sudo pacman -S --needed qemu-desktop edk2-ovmf virt-manager virt-viewer
+```
+
+2. Place a dated `archlinux-YYYY.MM.DD-x86_64.iso` in `$XDG_DATA_HOME/libvirt/media/`
+   (default `~/.local/share/libvirt/media/`).
+3. Run `just make-vm VM_NAME` as your regular user, or omit the name to be prompted.
+   The script boots the newest dated ISO and opens the installer in `virt-viewer`.
+
+### Boot the installer
 
 Boot the Arch Linux ISO in UEFI mode and connect to the internet.
 Download the provisioning script as root:
@@ -78,13 +91,13 @@ Continue with [Bootstrap archrc](#bootstrap-archrc) when prompted.
 
 To choose your own layout,
 prepare the filesystems before running `provision.sh`.
-The following VirtualBox example uses `/dev/sda`.
+The following example uses the KVM guest's VirtIO disk, `/dev/vda`.
 Check the device names with `lsblk` before partitioning or formatting.
 
 Open `gdisk`:
 
 ```console
-# gdisk /dev/sda
+# gdisk /dev/vda
 ```
 
 Create a GPT partition table similar to this one:
@@ -99,17 +112,17 @@ Number  Start (sector)    End (sector)  Size       Code  Name
 Format the partitions
 
 ```console
-# mkfs.vfat -F 32 -n boot /dev/sda1
-# mkfs.ext4 -L root /dev/sda3
-# mkswap /dev/sda2
+# mkfs.vfat -F 32 -n boot /dev/vda1
+# mkfs.ext4 -L root /dev/vda3
+# mkswap /dev/vda2
 ```
 
 Mount the partitions
 
 ```console
-# mount -m /dev/sda3 /mnt
-# mount -m /dev/sda1 /mnt/boot
-# swapon /dev/sda2
+# mount -m /dev/vda3 /mnt
+# mount -m /dev/vda1 /mnt/boot
+# swapon /dev/vda2
 ```
 
 With root at `/mnt` and the FAT32 EFI partition at `/mnt/boot`, run:

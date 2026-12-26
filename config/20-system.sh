@@ -46,16 +46,6 @@ CopyFile /etc/systemd/resolved.conf.d/99-fallback.conf
 CreateLink /etc/resolv.conf ../run/systemd/resolve/stub-resolv.conf
 SystemdEnable systemd-resolved
 
-## VirtualBox
-if "${is_virtualbox:?}"; then
-  AddPackage virtualbox-guest-utils # VirtualBox Guest userspace utilities
-  SystemdEnable vboxservice
-else
-  AddPackage virtualbox # Powerful x86 virtualization for enterprise as well as home use
-  AddPackage virtualbox-host-modules-arch # Virtualbox host kernel modules for Arch Kernel
-   virtualbox
-fi
-
 # Packages
 
 ## Config
