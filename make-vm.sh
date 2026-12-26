@@ -40,8 +40,6 @@ create_vm() {
     --port 0 --device 0 --type dvddrive --medium emptydrive
   VBoxManage storageattach "$name" --storagectl IDE \
     --port 0 --device 0 --type dvddrive --medium "$iso"
-
-  VBoxManage setextradata "$name" GUI/Scale true
 }
 
 main() {
