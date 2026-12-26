@@ -127,8 +127,8 @@ main() {
   fi
 
   read -r -p 'Hostname: ' hostname
-  if [[ ! $hostname =~ ^[a-z0-9][a-z0-9-]{0,62}$ || $hostname == *- ]]; then
-    die 'Use a lowercase hostname without a trailing hyphen.'
+  if [[ ! $hostname =~ ^[a-zA-Z0-9][a-zA-Z0-9-]{0,62}$ || $hostname == *- ]]; then
+    die 'Use 1-63 letters, digits or hyphens. Start and end with alphanumerics.'
   fi
 
   read -r -p 'Username: ' username
