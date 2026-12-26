@@ -34,6 +34,7 @@ AddPackage gcc-fortran # Fortran front-end for GCC
 
 # Containers
 
+AddPackage crun # A fast and lightweight fully featured OCI runtime and C library for running containers
 AddPackage podman # A tool for managing OCI containers and pods.
 AddPackage podman-docker # Emulate Docker CLI using podman
 AddPackage podman-compose # A script to run docker-compose.yml using podman
@@ -64,6 +65,9 @@ AddPackage go # Core compiler tools for the Go programming language
 AddPackage gopls # Language server for Go programming language
 AddPackage golangci-lint # Fast linters runner for Go
 AddPackage --foreign golangci-lint-langserver-bin # golangci-lint language server
+
+## Java
+AddPackage jdk-openjdk # OpenJDK Java 27 development kit
 
 ## JavaScript/TypeScript/Web
 AddPackage nodejs # Evented I/O for V8 javascript ("Current" release)

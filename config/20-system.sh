@@ -31,6 +31,9 @@ AddPackage ghostty-terminfo # Terminfo for ghostty
 AddPackage kitty-terminfo # Terminfo for kitty, an OpenGL-based terminal emulator
 CopyFile /etc/vconsole.conf
 
+## Audio
+AddPackage pipewire-jack # Low-latency audio/video router and processor - JACK replacement
+
 ## Network
 CopyFile /etc/systemd/network/10-dhcp.network
 SystemdEnable systemd-networkd
