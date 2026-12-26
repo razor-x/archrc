@@ -14,17 +14,20 @@ apply:
     sudo pkgfile --update
     fish --command fish_update_completions
 
+make-vm name="":
+    ./tools/make-vm.sh {{ quote(name) }}
+
 format:
     rumdl fmt .
-    shfmt --write *.sh config/*.sh
+    shfmt --write *.sh config/*.sh tools/*.sh
     just --fmt
 
 check:
-    shfmt --diff *.sh config/*.sh
-    for file in *.sh config/*.sh; do \
+    shfmt --diff *.sh config/*.sh tools/*.sh
+    for file in *.sh config/*.sh tools/*.sh; do \
         bash -n "$file" || exit 1; \
     done
-    shellcheck --shell=bash *.sh config/*.sh
+    shellcheck --shell=bash *.sh config/*.sh tools/*.sh
     just --fmt --check
 
 check-config:

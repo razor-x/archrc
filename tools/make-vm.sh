@@ -45,12 +45,14 @@ create_vm() {
 }
 
 main() {
-  local name base isos iso
+  local name=${1:-} base isos iso
 
-  if (($# != 1)) || [[ ! $1 =~ ^[[:alnum:]][[:alnum:]_.-]*$ ]]; then
-    die "Usage: $0 VM_NAME"
+  if [[ -z $name ]]; then
+    read -r -p 'VM name: ' name
   fi
-  name=$1
+  if (($# > 1)) || [[ ! $name =~ ^[[:alnum:]][[:alnum:]_.-]*$ ]]; then
+    die "Usage: $0 [VM_NAME]"
+  fi
 
   base=$(LC_ALL=C VBoxManage list systemproperties |
     awk 'sub(/^Default machine folder:[[:space:]]*/, "") { print }')
