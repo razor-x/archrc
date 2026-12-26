@@ -83,6 +83,7 @@ SystemdEnable pkgfile-update.timer
 
 ## Paru
 AddPackage --foreign paru-bin # Feature packed AUR helper
+CopyFile /etc/paru.conf
 
 # Security
 
