@@ -68,6 +68,13 @@ For a fresh installation on a dedicated disk, run:
 # bash provision.sh
 ```
 
+> [!TIP]
+> You can test another branch instead of the default one:
+>
+> ```console
+> # bash provision.sh --branch <branch>
+> ```
+
 Enter the hostname, username and target disk when prompted.
 Check the disk model, serial number and size before confirming.
 **Confirmation erases all partitions on the selected disk.**

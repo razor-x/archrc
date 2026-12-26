@@ -92,7 +92,7 @@ EOF
 }
 
 install_system() {
-  local hostname=$1 username=$2
+  local hostname=$1 username=$2 branch=$3
 
   log 'Installing' 'Base packages'
   pacstrap -K /mnt base base-devel linux linux-firmware git inetutils
@@ -129,7 +129,8 @@ install_system() {
 
   log 'Cloning' 'archrc repository'
   arch-chroot /mnt su --login --command \
-    "$(printf 'git clone -- %q config/archrc' "$REPO_URL")" "$username"
+    "$(printf 'git clone --branch %q -- %q config/archrc' \
+      "$branch" "$REPO_URL")" "$username"
   log 'Cloned' 'archrc repository'
 
   log 'Configuring' 'sudo'
@@ -141,7 +142,7 @@ install_system() {
 }
 
 main() {
-  local hostname username
+  local hostname username branch=main
 
   if [[ $EUID != 0 || ! -d /run/archiso || ! -d /sys/firmware/efi ]]; then
     die 'Run as root from the Arch ISO booted in UEFI mode.'
@@ -161,6 +162,11 @@ main() {
 
   log 'Checked' 'GitHub connectivity'
 
+  if [[ ${1:-} == --branch && -n ${2:-} && $2 != -* ]]; then
+    branch=$2
+    shift 2
+  fi
+
   if (($# == 0)); then
     if mountpoint --quiet /mnt; then
       die '/mnt is already mounted. Use --mounted to keep your filesystems.'
@@ -176,7 +182,7 @@ main() {
       die 'The root filesystem already contains /etc.'
     fi
   else
-    die "Usage: $0 [--mounted]"
+    die "Usage: $0 [--branch NAME] [--mounted]"
   fi
 
   read -r -p 'Hostname: ' hostname
@@ -193,7 +199,7 @@ main() {
   if (($# == 0)); then
     prepare_disk
   fi
-  install_system "$hostname" "$username"
+  install_system "$hostname" "$username" "$branch"
 
   log 'Provisioned' 'archrc'
   log "Entering as $username" 'Installed system'
