@@ -1,5 +1,3 @@
-# shellcheck disable=2154
-
 # OS
 
 ## Arch Linux
@@ -10,7 +8,7 @@ AddPackage linux-firmware # Firmware files for Linux - Default set
 AddPackage linux-headers # Headers and scripts for building modules for the Linux kernel
 
 ## Boot
-CopyFileTo "/etc/fstab.$hostname" /etc/fstab
+CopyFileTo "/etc/fstab.${hostname:?}" /etc/fstab
 CopyFileTo "/boot/loader/entries/arch.$hostname.conf" \
   /boot/loader/entries/arch.conf 755
 CopyFile /boot/loader/loader.conf 755
@@ -39,7 +37,7 @@ CopyFile /etc/systemd/network/10-dhcp.network
 SystemdEnable systemd-networkd
 
 ## Wi-Fi
-if "$has_wifi"; then
+if "${has_wifi:?}"; then
   AddPackage iwd # Internet Wireless Daemon
 fi
 
@@ -49,7 +47,7 @@ CreateLink /etc/resolv.conf ../run/systemd/resolve/stub-resolv.conf
 SystemdEnable systemd-resolved
 
 ## VirtualBox
-if "$is_virtualbox"; then
+if "${is_virtualbox:?}"; then
   AddPackage virtualbox-guest-utils # VirtualBox Guest userspace utilities
   SystemdEnable vboxservice
 else
