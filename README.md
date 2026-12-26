@@ -47,13 +47,14 @@ To manage it later, run `virt-manager --connect qemu:///session` as the same use
 1. On an Arch host with KVM and OpenGL support, install the VM tools:
 
 ```console
-$ sudo pacman -S --needed qemu-desktop edk2-ovmf virt-manager virt-viewer
+$ sudo pacman -S --needed qemu-desktop edk2-ovmf virt-manager
 ```
 
 2. Place a dated `archlinux-YYYY.MM.DD-x86_64.iso` in `$XDG_DATA_HOME/libvirt/media/`
    (default `~/.local/share/libvirt/media/`).
 3. Run `just make-vm VM_NAME` as your regular user, or omit the name to be prompted.
-   The script boots the newest dated ISO and opens the installer in `virt-viewer`.
+   The script boots the newest dated ISO, opens the console in `virt-manager`,
+   and returns the terminal prompt.
 
 ### Boot the installer
 

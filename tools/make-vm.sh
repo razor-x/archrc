@@ -36,7 +36,10 @@ main() {
     --disk size=44,format=qcow2,bus=virtio \
     --network user,model=virtio \
     --graphics spice,listen=none,gl.enable=yes \
-    --video virtio,model.acceleration.accel3d=yes
+    --video virtio,model.acceleration.accel3d=yes \
+    --noautoconsole
+
+  virt-manager --fork --connect qemu:///session --show-domain-console "$name"
 }
 
 main "$@"
