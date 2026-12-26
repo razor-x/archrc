@@ -16,6 +16,7 @@ die() {
 
 set_hostname() {
   local hostname=$1
+
   log 'Setting' 'Hostname'
   echo "$hostname" | sudo tee /etc/hostname
   log 'Set' 'Hostname'
@@ -33,6 +34,7 @@ set_clock() {
 
 copy_fstab() {
   local hostname=$1
+
   log 'Save' 'fstab'
   cp /etc/fstab "config/files/etc/fstab.${hostname,,}"
   log 'Saved' 'fstab'
@@ -40,6 +42,7 @@ copy_fstab() {
 
 generate_loader_entry() {
   local hostname=$1 root entry
+
   log 'Generate' 'Arch loader entry'
   root=$(findmnt --fstab --mountpoint / --noheadings --output SOURCE)
   if [[ ! $root =~ ^UUID=[[:xdigit:]-]+$ ]]; then
@@ -71,10 +74,11 @@ generate_locale() {
 
 generate_ssh_key() {
   local privkey=${1:-}
+  local hostname=$2
+
   if [[ -z $privkey ]]; then
     die 'Output path for SSH private key was empty' 3
   fi
-  local hostname=$2
 
   log 'Generating' 'SSH key'
   ssh-keygen -t ed25519 -f "$privkey" -N "" -C \
@@ -84,6 +88,7 @@ generate_ssh_key() {
 
 install_aur_package() (
   local package=$1 temp_dir
+
   log 'Installing' "$package"
   temp_dir=$(mktemp --directory)
   trap 'rm --recursive --force "$temp_dir"' EXIT
@@ -103,6 +108,7 @@ update_repo_remote() (
 
 main() {
   local hostname privkey
+
   if [[ $EUID -eq 0 ]]; then
     die 'Must not run as root.'
   fi
