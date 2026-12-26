@@ -82,32 +82,17 @@ generate_ssh_key() {
   log 'Generated' 'SSH key'
 }
 
-install_paru() (
-  local temp_dir
-  log 'Installing' 'Paru'
+install_aur_package() (
+  local package=$1 temp_dir
+  log 'Installing' "$package"
   temp_dir=$(mktemp --directory)
   trap 'rm --recursive --force "$temp_dir"' EXIT
   trap 'exit 1' HUP INT TERM PIPE
-  sudo pacman --sync --needed --noconfirm base-devel git
   cd "$temp_dir"
-  git clone https://aur.archlinux.org/paru-bin.git
-  cd paru-bin
+  git clone "https://aur.archlinux.org/$package.git"
+  cd "$package"
   makepkg --syncdeps --install --noconfirm
-  log 'Installed' 'Paru'
-)
-
-install_aconfmgr() (
-  local temp_dir
-  log 'Installing' 'aconfmgr'
-  temp_dir=$(mktemp --directory)
-  trap 'rm --recursive --force "$temp_dir"' EXIT
-  trap 'exit 1' HUP INT TERM PIPE
-  sudo pacman --sync --needed --noconfirm base-devel git
-  cd "$temp_dir"
-  git clone https://aur.archlinux.org/aconfmgr-git.git
-  cd aconfmgr-git
-  makepkg --syncdeps --install --noconfirm
-  log 'Installed' 'aconfmgr'
+  log 'Installed' "$package"
 )
 
 update_repo_remote() (
@@ -143,15 +128,16 @@ main() {
   if [[ -f "$privkey" ]]; then
     log 'Skipping' 'SSH key generation'
   else
-    sudo pacman --sync --noconfirm git openssh
+    sudo pacman --sync --noconfirm openssh
     generate_ssh_key "$privkey" "$hostname"
   fi
 
   sudo pacman --sync --refresh --refresh
 
   generate_locale
-  install_paru
-  install_aconfmgr
+  sudo pacman --sync --needed --noconfirm base-devel git
+  install_aur_package paru-bin
+  install_aur_package aconfmgr-git
   aconfmgr --config config check
   update_repo_remote
 
