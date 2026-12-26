@@ -17,13 +17,21 @@ die() {
 }
 
 prepare_live_system() {
+  log 'Synchronizing (up to 90 seconds)' 'System clock'
   timedatectl set-ntp true
   if ! timeout 90 systemctl start systemd-time-wait-sync.service; then
     die 'Could not synchronize the clock. Check the network.'
   fi
+  log 'Synchronized' 'System clock'
+
+  log 'Setting' 'Hardware clock'
   hwclock --systohc --utc
+  log 'Set' 'Hardware clock'
+
+  log 'Ranking by speed' "Arch Linux mirrors in $MIRROR_COUNTRY"
   reflector --latest 5 --country "$MIRROR_COUNTRY" --protocol https \
     --sort rate --save /etc/pacman.d/mirrorlist
+  log 'Ranked' "Arch Linux mirrors in $MIRROR_COUNTRY"
 }
 
 prepare_disk() {
@@ -50,6 +58,7 @@ prepare_disk() {
     die 'Cancelled.'
   fi
 
+  log 'Partitioning' "$disk"
   sfdisk --lock=yes --wipe=always --wipe-partitions=always "$disk" <<EOF
 label: gpt
 
@@ -59,37 +68,76 @@ type=linux
 EOF
 
   udevadm settle
+  log 'Partitioned' "$disk"
 
   prefix=$disk
   if [[ $disk == *[0-9] ]]; then
     prefix+=p
   fi
+
+  log 'Formatting' "Partitions on $disk"
   mkfs.fat -F 32 -n boot "${prefix}1"
   mkswap "${prefix}2"
   mkfs.ext4 -L root "${prefix}3"
+  log 'Formatted' "Partitions on $disk"
+
+  log 'Mounting' 'Filesystems'
   mount "${prefix}3" /mnt
   mount --mkdir "${prefix}1" /mnt/boot
+  log 'Mounted' 'Filesystems'
+
+  log 'Enabling' 'Swap'
   swapon "${prefix}2"
+  log 'Enabled' 'Swap'
 }
 
 install_system() {
   local hostname=$1 username=$2
 
+  log 'Installing' 'Base packages'
   pacstrap -K /mnt base base-devel linux linux-firmware git inetutils
+  log 'Installed' 'Base packages'
+
+  log 'Generating' 'fstab'
   genfstab -U /mnt >/mnt/etc/fstab
+  log 'Generated' 'fstab'
+
+  log 'Installing' 'systemd-boot'
   arch-chroot -S /mnt bootctl install
+  log 'Installed' 'systemd-boot'
+
+  log 'Linking' 'resolv.conf'
   ln --symbolic --force \
     ../run/systemd/resolve/stub-resolv.conf /mnt/etc/resolv.conf
+  log 'Linked' 'resolv.conf'
+
+  log 'Setting' 'Hostname'
   arch-chroot /mnt hostname "$hostname"
+  log 'Set' 'Hostname'
+
+  log 'Setting' 'Root password'
   arch-chroot /mnt passwd root
+  log 'Set' 'Root password'
+
+  log 'Creating' "User $username"
   arch-chroot /mnt useradd --create-home --groups wheel "$username"
+  log 'Created' "User $username"
+
+  log 'Setting' "Password for $username"
   arch-chroot /mnt passwd "$username"
+  log 'Set' "Password for $username"
+
+  log 'Cloning' 'archrc repository'
   arch-chroot /mnt su --login --command \
     "$(printf 'git clone -- %q config/archrc' "$REPO_URL")" "$username"
+  log 'Cloned' 'archrc repository'
+
+  log 'Configuring' 'sudo'
   install -D --mode=0440 \
     "/mnt/home/$username/config/archrc/config/files/etc/sudoers.d/01_root" \
     /mnt/etc/sudoers.d/01_root
   arch-chroot /mnt visudo --check
+  log 'Configured' 'sudo'
 }
 
 main() {
@@ -103,10 +151,15 @@ main() {
     die 'Run from an interactive terminal.'
   fi
 
+  log 'Provisioning' 'archrc'
+
+  log 'Checking' 'GitHub connectivity'
   if ! curl --fail --silent --show-error --head --location --max-time 10 \
     "$REPO_URL" >/dev/null; then
     die 'Could not reach the internet. Check the network and system clock.'
   fi
+
+  log 'Checked' 'GitHub connectivity'
 
   if (($# == 0)); then
     if mountpoint --quiet /mnt; then
@@ -141,6 +194,9 @@ main() {
     prepare_disk
   fi
   install_system "$hostname" "$username"
+
+  log 'Provisioned' 'archrc'
+  log "Entering as $username" 'Installed system'
   log 'Run ./bootstrap.sh and just apply before rebooting.' 'archrc'
   exec arch-chroot /mnt su --login --session-command \
     'cd config/archrc && exec bash -i' "$username"
