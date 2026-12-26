@@ -95,6 +95,10 @@ main() {
   if [[ ! -t 0 ]]; then
     die 'Run from an interactive terminal.'
   fi
+  if ! curl --fail --silent --show-error --head --location --max-time 10 \
+    "$REPO_URL" >/dev/null; then
+    die 'Could not reach the internet. Check the network and system clock.'
+  fi
   if (($# == 0)); then
     if mountpoint --quiet /mnt; then
       die '/mnt is already mounted. Use --mounted to keep your filesystems.'
