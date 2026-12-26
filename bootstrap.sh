@@ -71,7 +71,9 @@ generate_locale() {
 
 generate_ssh_key() {
   local privkey=${1:-}
-  [[ -n $privkey ]] || die 'Output path for SSH private key was empty' 3
+  if [[ -z $privkey ]]; then
+    die 'Output path for SSH private key was empty' 3
+  fi
   local hostname=$2
 
   log 'Generating' 'SSH key'
@@ -116,7 +118,9 @@ update_repo_remote() (
 
 main() {
   local hostname privkey
-  [[ $EUID -ne 0 ]] || die 'Must not run as root.'
+  if [[ $EUID -eq 0 ]]; then
+    die 'Must not run as root.'
+  fi
 
   echo '==== AUTHENTICATING FOR archrc ./bootstrap.sh ===='
   echo 'Authentication is required to bootstrap configuration.'

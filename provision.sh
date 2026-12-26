@@ -15,8 +15,9 @@ die() {
 
 prepare_live_system() {
   timedatectl set-ntp true
-  timeout 90 systemctl start systemd-time-wait-sync.service ||
+  if ! timeout 90 systemctl start systemd-time-wait-sync.service; then
     die 'Could not synchronize the clock. Check the network.'
+  fi
   hwclock --systohc --utc
   reflector --latest 5 --country US --protocol https --sort rate \
     --save /etc/pacman.d/mirrorlist
@@ -26,17 +27,22 @@ prepare_disk() {
   local disk confirmation mounts prefix
   lsblk --nodeps --output PATH,SIZE,MODEL,SERIAL,TYPE --filter 'TYPE == "disk"'
   read -r -p 'Target disk (full path): ' disk
-  [[ $disk == /dev/* && $(lsblk --nodeps --noheadings --raw \
-    --output PATH,TYPE,RO "$disk") == "$disk disk 0" ]] ||
+  if [[ $disk != /dev/* || $(lsblk --nodeps --noheadings --raw \
+    --output PATH,TYPE,RO "$disk") != "$disk disk 0" ]]; then
     die 'Select a writable whole disk from the list.'
+  fi
 
   mounts=$(lsblk --noheadings --raw --output MOUNTPOINTS "$disk")
-  [[ -z $mounts ]] || die 'The disk or one of its partitions is in use.'
+  if [[ -n $mounts ]]; then
+    die 'The disk or one of its partitions is in use.'
+  fi
   lsblk --output PATH,SIZE,MODEL,SERIAL,FSTYPE "$disk"
   log "All data on $disk will be erased." 'Warning'
   log '2 GiB EFI, 4 GiB swap, remaining space ext4 root.' 'New GPT'
   read -r -p "Type 'erase $disk' to continue: " confirmation
-  [[ $confirmation == "erase $disk" ]] || die 'Cancelled.'
+  if [[ $confirmation != "erase $disk" ]]; then
+    die 'Cancelled.'
+  fi
 
   sfdisk --lock=yes --wipe=always --wipe-partitions=always "$disk" <<EOF
 label: gpt
@@ -80,28 +86,38 @@ install_system() {
 
 main() {
   local hostname username
-  [[ $EUID == 0 && -d /run/archiso && -d /sys/firmware/efi ]] ||
+  if [[ $EUID != 0 || ! -d /run/archiso || ! -d /sys/firmware/efi ]]; then
     die 'Run as root from the Arch ISO booted in UEFI mode.'
-  [[ -t 0 ]] || die 'Run from an interactive terminal.'
+  fi
+  if [[ ! -t 0 ]]; then
+    die 'Run from an interactive terminal.'
+  fi
   if (($# == 0)); then
     if mountpoint --quiet /mnt; then
       die '/mnt is already mounted. Use --mounted to keep your filesystems.'
     fi
   elif [[ $# == 1 && $1 == --mounted ]]; then
-    mountpoint --quiet /mnt || die 'Mount the root filesystem at /mnt.'
-    findmnt --mountpoint /mnt/boot --types vfat >/dev/null ||
+    if ! mountpoint --quiet /mnt; then
+      die 'Mount the root filesystem at /mnt.'
+    fi
+    if ! findmnt --mountpoint /mnt/boot --types vfat >/dev/null; then
       die 'Mount the EFI system partition at /mnt/boot.'
-    [[ ! -e /mnt/etc ]] || die 'The root filesystem already contains /etc.'
+    fi
+    if [[ -e /mnt/etc ]]; then
+      die 'The root filesystem already contains /etc.'
+    fi
   else
     die "Usage: $0 [--mounted]"
   fi
 
   read -r -p 'Hostname: ' hostname
-  [[ $hostname =~ ^[a-z0-9][a-z0-9-]{0,62}$ && $hostname != *- ]] ||
+  if [[ ! $hostname =~ ^[a-z0-9][a-z0-9-]{0,62}$ || $hostname == *- ]]; then
     die 'Use a lowercase hostname without a trailing hyphen.'
+  fi
   read -r -p 'Username: ' username
-  [[ $username =~ ^[a-z_][a-z0-9_-]{0,31}$ && $username != root ]] ||
+  if [[ ! $username =~ ^[a-z_][a-z0-9_-]{0,31}$ || $username == root ]]; then
     die 'Enter a valid non-root username.'
+  fi
 
   prepare_live_system
   if (($# == 0)); then
