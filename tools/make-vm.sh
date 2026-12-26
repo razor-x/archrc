@@ -32,6 +32,7 @@ main() {
     --memory 4096 --vcpus 4 --cpu host-passthrough \
     --boot firmware=efi \
     --boot firmware.feature0.name=secure-boot,firmware.feature0.enabled=no \
+    --sysinfo oemStrings.entry0=io.systemd.credential:vconsole.font=ter-p32n \
     --osinfo archlinux --cdrom "$iso" \
     --disk size=44,format=qcow2,bus=virtio \
     --network user,model=virtio \
