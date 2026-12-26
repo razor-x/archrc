@@ -150,6 +150,8 @@ main() {
   sudo pacman --sync --noconfirm just
 
   log 'Bootstrapped' 'archrc'
+
+  log 'Run just apply before rebooting.' 'archrc'
 }
 
 main
