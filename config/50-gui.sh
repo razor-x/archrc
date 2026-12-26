@@ -12,7 +12,12 @@ SystemdEnable greetd
 
 # Wayland
 
-AddPackage mangowm # Lightweight, feature rich modern Wayland compositor
-AddPackage sway # Tiling Wayland compositor and replacement for i3
-AddPackage polkit # System privilege control
-AddPackage foot # Wayland terminal emulator
+AddPackage mangowm # Lightweight, feature rich modern wayland compositor
+AddPackage sway # Tiling Wayland compositor and replacement for the i3 window manager
+AddPackage polkit # Application development toolkit for controlling system-wide privileges
+
+# Applications
+
+AddPackage firefox # Fast, Private & Safe Web Browser
+AddPackage foot # Fast, lightweight, and minimalistic Wayland terminal emulator
+AddPackage kitty # A modern, hackable, featureful, OpenGL-based terminal emulator
