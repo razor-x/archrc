@@ -15,6 +15,7 @@ apply:
     fish --command fish_update_completions
 
 format:
+    rumdl fmt .
     shfmt --write *.sh config/*.sh
     just --fmt
 

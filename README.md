@@ -4,8 +4,8 @@ My Arch Linux configuration managed with [aconfmgr].
 
 ## Requirements
 
-* [aconfmgr]: Installed automatically when bootstrapping a new system.
-* [just]: Installed automatically when bootstrapping a new system.
+- [aconfmgr]: Installed automatically when bootstrapping a new system.
+- [just]: Installed automatically when bootstrapping a new system.
 
 [aconfmgr]: https://github.com/CyberShadow/aconfmgr
 [just]: https://just.systems/
