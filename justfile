@@ -4,10 +4,10 @@ save:
 
 apply:
     sudo pacman --sync --refresh --refresh
-    aconfmgr --config config apply
-
-    # Apply again to ensure units installed by new packages are enabled.
-    aconfmgr --config config apply
+    unit_dir=$(mktemp --directory) && \
+        trap 'rm --recursive --force "$unit_dir"' EXIT && \
+        ARCHRC_SYSTEMD_DIR="$unit_dir" aconfmgr --config config apply && \
+        ./tools/post-apply.sh "$unit_dir"
 
     sudo locale-gen
     sudo mkinitcpio --preset linux

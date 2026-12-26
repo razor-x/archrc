@@ -30,26 +30,17 @@ $ just apply
 
 ## Managing systemd units
 
-Use `SystemdEnable` to enable systemd units
-and `SystemdDisable` to disable systemd units.
+Declare units alongside their packages with `SystemdEnable` or `SystemdDisable`.
+To disable a unit, replace `SystemdEnable` with `SystemdDisable`.
+Deleting the declaration leaves the unit in its current state.
 
-### Limitations
-
-- The units are only enabled or disabled.
-  They are not started, stopped, or restarted.
-- When updating the configuration to change which units are active,
-  do not remove the entry, instead switch `SystemdEnable` to `SystemdDisable` and vice versa.
-  This ensures the unit state is updated and not orphaned.
-- The `SystemdEnable` helper does not fail on missing units.
-  This is intentional because the unit may not exist until
-  the corresponding packages are installed.
-  To work around this, `aconfmgr apply` will be run twice to ensure all units are enabled.
-- The `SystemdDisable` helper does not fail on missing units.
-  This is intentional as the helper only guarantees that the unit is not enabled.
+The `just apply` task enables or disables units after `aconfmgr apply` succeeds.
+It warns when a unit to enable is missing and skips missing units to disable.
 
 ## Bootstrapping a new Arch Linux system
 
-For VirtualBox, run `./make-vm.sh VM_NAME` on the host to create a VM.
+For VirtualBox, run `just make-vm` on the host and enter a VM name.
+You can also pass the name directly with `just make-vm VM_NAME`.
 The script attaches the latest dated Arch Linux x86_64 ISO from `media/`
 under the default VirtualBox machine folder.
 
