@@ -1,10 +1,8 @@
 save:
-    sudo pacman --sync --refresh --refresh
     aconfmgr --config config save
 
 [arg('yes', long, value='--yes')]
 apply yes="":
-    sudo pacman --sync --refresh --refresh
     unit_dir=$(mktemp --directory) && \
         trap 'rm --recursive --force "$unit_dir"' EXIT && \
         ARCHRC_SYSTEMD_DIR="$unit_dir" \

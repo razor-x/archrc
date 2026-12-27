@@ -27,5 +27,4 @@
   For aconfmgr changes, also run `just check-config` when available.
   Report any failures or skipped checks.
 - Leave `just save`, `just apply`, and `bootstrap.sh` to the user.
-  Even `just save` refreshes the system package databases and can write
-  unrelated host changes into the repository.
+  `just save` can write unrelated host changes into the repository.

@@ -12,7 +12,13 @@ My Arch Linux configuration managed with [aconfmgr].
 
 ## Maintaining an existing Arch Linux system
 
-Periodic maintenance consists of running
+Fully upgrade the system before running `just save` or `just apply`:
+
+```console
+$ sudo pacman -Syu
+```
+
+Save the current system configuration:
 
 ```console
 $ just save
