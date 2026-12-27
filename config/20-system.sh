@@ -49,12 +49,9 @@ SystemdEnable systemd-resolved
 # Packages
 
 ## Config
-sed --in-place \
-  '/OPTIONS=/s/ debug / !debug /' \
-  "$(GetPackageOriginalFile pacman /etc/makepkg.conf)" # Disable debug packages
-sed --in-place \
-  's/#NoExtract   =/NoExtract   = etc\/pacman.d\/mirrorlist/' \
-  "$(GetPackageOriginalFile pacman /etc/pacman.conf)" # Manage mirrorlist via reflector
+sed --in-place --file="${BASH_SOURCE[0]%/*}/pacman.sed" \
+  "$(GetPackageOriginalFile pacman /etc/makepkg.conf)" \
+  "$(GetPackageOriginalFile pacman /etc/pacman.conf)"
 
 ## paccache
 AddPackage pacman-contrib # Contributed scripts and tools for pacman systems

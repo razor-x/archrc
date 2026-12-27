@@ -121,6 +121,8 @@ main() {
   copy_fstab "$hostname"
   generate_loader_entry "$hostname"
 
+  sudo sed --in-place --file=config/pacman.sed \
+    /etc/makepkg.conf /etc/pacman.conf
   initialize_pacman_keyring
 
   privkey="$HOME/.ssh/id_ed25519"
@@ -136,6 +138,7 @@ main() {
   generate_locale
   sudo pacman --sync --needed --noconfirm base-devel git
   install_aur_package paru-bin
+  sudo install --mode=0644 config/files/etc/paru.conf /etc/paru.conf
   install_aur_package aconfmgr-git
   aconfmgr --config config check
 
