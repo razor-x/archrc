@@ -2,7 +2,7 @@
 
 set -o errexit -o nounset -o pipefail
 
-readonly REPO_URL='https://github.com/razor-x/archrc.git'
+readonly REPO='razor-x/archrc'
 readonly MIRROR_COUNTRY='US'
 readonly EFI_SIZE='2GiB'
 readonly SWAP_SIZE='4GiB'
@@ -130,7 +130,7 @@ install_system() {
   log 'Cloning' 'archrc repository'
   arch-chroot /mnt su --login --command \
     "$(printf 'git clone --branch %q -- %q config/archrc' \
-      "$branch" "$REPO_URL")" "$username"
+      "$branch" "https://github.com/$REPO.git")" "$username"
   log 'Cloned' 'archrc repository'
 
   log 'Configuring' 'sudo'
@@ -155,14 +155,6 @@ main() {
 
   log 'Provisioning' 'archrc'
 
-  log 'Checking' 'GitHub connectivity'
-  if ! curl --fail --silent --show-error --head --location --max-time 10 \
-    "$REPO_URL" >/dev/null; then
-    die 'Could not reach the internet. Check the network and system clock.'
-  fi
-
-  log 'Checked' 'GitHub connectivity'
-
   if [[ ${1:-} == --branch && -n ${2:-} && $2 != -* ]]; then
     branch=$2
     shift 2
@@ -185,6 +177,15 @@ main() {
     fi
   else
     die "Usage: $0 [--branch NAME] [--mounted]"
+  fi
+
+  log "Checking branch $branch" 'GitHub'
+  if ! curl --fail --silent --show-error --max-time 10 \
+    --variable "branch=$branch" --expand-url \
+    "https://api.github.com/repos/$REPO/git/ref/heads/{{branch:url}}" |
+    jq --exit-status --arg branch "$branch" \
+      '.ref == ("refs/heads/" + $branch)' >/dev/null; then
+    die "Could not verify branch '$branch' in $REPO."
   fi
 
   read -r -p 'Hostname: ' hostname
