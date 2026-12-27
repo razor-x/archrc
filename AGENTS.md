@@ -16,6 +16,11 @@
 
 ## Workflow
 
+- Document what users need to know to use the system,
+  not everything the system does.
+  A code change alone is not a reason to update documentation.
+  If existing instructions become obsolete,
+  prefer removing them over explaining the replacement behavior.
 - Inspect comparable declarations before editing and follow their conventions.
   Use long CLI flags when available.
 - In shell scripts, use `install` with an explicit `--mode` when deploying files
