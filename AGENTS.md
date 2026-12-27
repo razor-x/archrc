@@ -14,6 +14,15 @@
   To disable a unit, replace `SystemdEnable` with `SystemdDisable` rather
   than deleting the declaration.
 
+## Configuration pitfalls
+
+When a setting prevents a non-obvious failure, explain why beside the setting.
+If there's no natural place for a comment, record the pitfall here.
+
+- Let `tuigreet` launch Mango from its `.desktop` entry.
+  `--cmd mango` runs the same executable but skips the session metadata,
+  so `tuigreet` no longer sets `XDG_SESSION_TYPE=wayland` for that launch.
+
 ## Workflow
 
 - Document what users need to know to use the system,

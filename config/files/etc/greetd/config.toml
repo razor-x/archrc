@@ -3,4 +3,4 @@ vt = 1
 
 [default_session]
 user = "greeter"
-command = "tuigreet --cmd mango --time --title --background matrix --theme 'border=green;text=lightgreen;prompt=lightgreen;action=green;button=white'"
+command = "tuigreet --remember-session --time --title --background matrix --theme 'border=green;text=lightgreen;prompt=lightgreen;action=green;button=white'"
