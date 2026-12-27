@@ -45,6 +45,10 @@ It warns when a unit to enable is missing and skips missing units to disable.
 
 ## Bootstrapping a new Arch Linux system
 
+> [!WARNING]
+> Do not share the EFI system partition with another operating system:
+> archrc manages the entire partition.
+
 ### Create a KVM guest (optional)
 
 The VM uses UEFI, a 44 GiB qcow2 disk, user-mode NAT and a VirtIO GPU with VirGL.
@@ -96,58 +100,9 @@ Check the disk model, serial number and size before confirming.
 The script creates a 2 GiB EFI system partition,
 4 GiB of swap and an ext4 root partition using the remaining space.
 
-Continue with [Bootstrap archrc](#bootstrap-archrc) when prompted.
-
-### Create partitions manually
-
-To choose your own layout,
-prepare the filesystems before running `provision.sh`.
-The following example uses the KVM guest's VirtIO disk, `/dev/vda`.
-Check the device names with `lsblk` before partitioning or formatting.
-
-Open `gdisk`:
-
-```console
-# gdisk /dev/vda
-```
-
-Create a GPT partition table similar to this one:
-
-```text
-Number  Start (sector)    End (sector)  Size       Code  Name
-   1            2048         4196351   2.0 GiB     EF00  EFI system partition
-   2         4196352        12584959   4.0 GiB     8200  Linux swap
-   3        12584960        61870079   23.5 GiB    8300  Linux filesystem
-```
-
-Format the partitions
-
-```console
-# mkfs.vfat -F 32 -n boot /dev/vda1
-# mkfs.ext4 -L root /dev/vda3
-# mkswap /dev/vda2
-```
-
-Mount the partitions
-
-```console
-# mount -m /dev/vda3 /mnt
-# mount --mkdir --options fmask=0177,dmask=0077 /dev/vda1 /mnt/boot
-# swapon /dev/vda2
-```
-
-With root at `/mnt` and the FAT32 EFI partition at `/mnt/boot`, run:
-
-```console
-# bash provision.sh --mounted
-```
-
-This skips partitioning, formatting, mounting and swap activation.
-`genfstab` records the mounted filesystems and active swap in `/etc/fstab`.
-
 ### Bootstrap archrc
 
-Both paths install the base system and systemd-boot.
+The script installs the base system and systemd-boot.
 Set the root and user passwords when prompted.
 The script opens a shell as the new user in `~/config/archrc` inside the chroot.
 Run both commands before rebooting:
