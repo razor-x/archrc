@@ -134,9 +134,9 @@ install_system() {
   log 'Cloned' 'archrc repository'
 
   log 'Configuring' 'sudo'
-  install -D --mode=0440 \
-    "/mnt/home/$username/config/archrc/config/files/etc/sudoers.d/01_root" \
-    /mnt/etc/sudoers.d/01_root
+  local sudoers="/mnt/home/$username/config/archrc/config/files/etc/sudoers.d"
+  install -D --mode=0440 --target-directory=/mnt/etc/sudoers.d \
+    "$sudoers"/{00_defaults,01_root}
   arch-chroot /mnt visudo --check
   log 'Configured' 'sudo'
 }
