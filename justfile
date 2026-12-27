@@ -10,6 +10,7 @@ apply yes="":
         ./tools/post-apply.sh "$unit_dir"
 
     sudo locale-gen
+    sudo systemd-hwdb update
     sudo mkinitcpio --preset linux
     sudo pkgfile --update
     fish --command fish_update_completions

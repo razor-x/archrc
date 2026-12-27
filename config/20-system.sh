@@ -29,6 +29,9 @@ AddPackage ghostty-terminfo # Terminfo for ghostty
 AddPackage kitty-terminfo # Terminfo for kitty, an OpenGL-based terminal emulator
 CopyFile /etc/vconsole.conf
 
+## Keyboard
+CopyFile /etc/udev/hwdb.d/90-matebook-keyboard.hwdb
+
 ## Audio
 AddPackage pipewire-alsa # Low-latency audio/video router and processor - ALSA configuration
 AddPackage pipewire-jack # Low-latency audio/video router and processor - JACK replacement

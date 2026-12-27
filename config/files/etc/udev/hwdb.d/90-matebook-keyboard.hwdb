@@ -1,0 +1,7 @@
+evdev:atkbd:dmi:*:svnHUAWEI:pnMRGF-XX:*
+ KEYBOARD_KEY_01=leftalt
+ KEYBOARD_KEY_1d=esc
+ KEYBOARD_KEY_38=leftmeta
+ KEYBOARD_KEY_3a=leftctrl
+ KEYBOARD_KEY_db=leftalt
+ KEYBOARD_KEY_dc=esc
