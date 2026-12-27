@@ -30,7 +30,10 @@ AddPackage kitty-terminfo # Terminfo for kitty, an OpenGL-based terminal emulato
 CopyFile /etc/vconsole.conf
 
 ## Audio
+AddPackage pipewire-alsa # Low-latency audio/video router and processor - ALSA configuration
 AddPackage pipewire-jack # Low-latency audio/video router and processor - JACK replacement
+AddPackage pipewire-pulse # Low-latency audio/video router and processor - PulseAudio replacement
+AddPackage wireplumber # Session / policy manager implementation for PipeWire
 
 ## Network
 CopyFile /etc/systemd/network/10-dhcp.network
