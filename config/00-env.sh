@@ -11,3 +11,7 @@ has_gui=false
 if [[ $hostname == 'minto' ]]; then
   has_gui=true
 fi
+
+if [[ $hostname == 'anny' ]]; then
+  has_gui=true
+fi
