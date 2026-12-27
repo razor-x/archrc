@@ -126,7 +126,7 @@ Mount the partitions
 
 ```console
 # mount -m /dev/vda3 /mnt
-# mount -m /dev/vda1 /mnt/boot
+# mount --mkdir --options fmask=0177,dmask=0077 /dev/vda1 /mnt/boot
 # swapon /dev/vda2
 ```
 

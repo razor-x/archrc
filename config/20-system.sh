@@ -10,8 +10,8 @@ AddPackage linux-headers # Headers and scripts for building modules for the Linu
 ## Boot
 CopyFileTo "/etc/fstab.${hostname:?}" /etc/fstab
 CopyFileTo "/boot/loader/entries/arch.$hostname.conf" \
-  /boot/loader/entries/arch.conf 755
-CopyFile /boot/loader/loader.conf 755
+  /boot/loader/entries/arch.conf 600
+CopyFile /boot/loader/loader.conf 600
 
 ## Locale
 CopyFile /etc/locale.conf

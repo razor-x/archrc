@@ -35,7 +35,7 @@ prepare_live_system() {
 }
 
 prepare_disk() {
-  local disk confirmation mounts prefix
+  local efi_options=$1 disk confirmation mounts prefix
 
   lsblk --nodeps --output PATH,SIZE,MODEL,SERIAL,TYPE --filter 'TYPE == "disk"'
   read -r -p 'Target disk (full path): ' disk
@@ -83,7 +83,7 @@ EOF
 
   log 'Mounting' 'Filesystems'
   mount "${prefix}3" /mnt
-  mount --mkdir "${prefix}1" /mnt/boot
+  mount --mkdir --options "$efi_options" "${prefix}1" /mnt/boot
   log 'Mounted' 'Filesystems'
 
   log 'Enabling' 'Swap'
@@ -143,6 +143,7 @@ install_system() {
 
 main() {
   local hostname username branch=main
+  local efi_options='fmask=0177,dmask=0077'
 
   if [[ $EUID != 0 || ! -d /run/archiso || ! -d /sys/firmware/efi ]]; then
     die 'Run as root from the Arch ISO booted in UEFI mode.'
@@ -175,8 +176,9 @@ main() {
     if ! mountpoint --quiet /mnt; then
       die 'Mount the root filesystem at /mnt.'
     fi
-    if ! findmnt --mountpoint /mnt/boot --types vfat >/dev/null; then
-      die 'Mount the EFI system partition at /mnt/boot.'
+    if ! findmnt --mountpoint /mnt/boot --types vfat \
+      --options "$efi_options" >/dev/null; then
+      die "Mount the EFI partition at /mnt/boot with --options $efi_options."
     fi
     if [[ -e /mnt/etc ]]; then
       die 'The root filesystem already contains /etc.'
@@ -197,7 +199,7 @@ main() {
 
   prepare_live_system
   if (($# == 0)); then
-    prepare_disk
+    prepare_disk "$efi_options"
   fi
   install_system "$hostname" "$username" "$branch"
 
