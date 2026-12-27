@@ -64,8 +64,8 @@ initialize_pacman_keyring() {
 
 generate_locale() {
   log 'Generating' 'Locale'
-  sudo cp config/files/etc/locale.conf /etc/locale.conf
-  sudo cp config/files/etc/locale.gen /etc/locale.gen
+  sudo install --mode=0644 config/files/etc/locale.conf /etc/locale.conf
+  sudo install --mode=0644 config/files/etc/locale.gen /etc/locale.gen
   sudo locale-gen
   export "$(cat /etc/locale.conf)"
   log 'Generated' 'Locale'

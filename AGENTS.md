@@ -18,6 +18,9 @@
 
 - Inspect comparable declarations before editing and follow their conventions.
   Use long CLI flags when available.
+- In shell scripts, use `install` with an explicit `--mode` when deploying files
+  to the system.
+  Use `cp` for ordinary copies, such as saving `fstab` or copying a template.
 - Manually wrap shell commands at 80 columns in scripts and the justfile.
   `shfmt` does not wrap long lines.
 - Run `just format` and `just check` for shell scripts and the justfile.
