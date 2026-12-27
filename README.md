@@ -42,7 +42,7 @@ It warns when a unit to enable is missing and skips missing units to disable.
 ### Create a KVM guest (optional)
 
 The VM uses UEFI, a 44 GiB qcow2 disk, user-mode NAT and a VirtIO GPU with VirGL.
-To manage it later, run `virt-manager --connect qemu:///session` as the same user.
+Run the VM commands as the same user so they connect to the same libvirt session.
 
 1. On an Arch host with KVM and OpenGL support, install the VM tools:
 
@@ -52,9 +52,13 @@ $ sudo pacman -S --needed qemu-desktop edk2-ovmf virt-manager
 
 2. Place a dated `archlinux-YYYY.MM.DD-x86_64.iso` in `$XDG_DATA_HOME/libvirt/media/`
    (default `~/.local/share/libvirt/media/`).
-3. Run `just make-vm VM_NAME` as your regular user, or omit the name to be prompted.
+3. Run `just make-vm <name>` as your regular user, or omit the name to be prompted.
    The script boots the newest dated ISO, opens the console in `virt-manager`,
    and returns the terminal prompt.
+
+- Run `just vm` to open Virtual Machine Manager.
+- Run `just vm <name>` to open the console and start the VM if it's shut off.
+- Run `just destroy-vm <name>` to delete a vm.
 
 ### Boot the installer
 
