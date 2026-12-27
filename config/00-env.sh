@@ -12,6 +12,10 @@ if [[ $(systemd-detect-virt --vm) == kvm ]]; then
   is_kvm=true
 fi
 
+if compgen -G '/sys/class/ieee80211/*' >/dev/null; then
+  has_wifi=true
+fi
+
 if [[ $hostname == 'minto' ]]; then
   has_gui=true
 fi

@@ -120,11 +120,7 @@ commit and push the changes from the local clone.
 ### Reboot into the new system
 
 > [!TIP]
-> For Wi-Fi, install `iwd` so `iwctl` is available on first boot:
->
-> ```console
-> $ sudo pacman -S iwd
-> ```
+> Use `iwctl` to connect to Wi-Fi on first boot.
 
 ```console
 $ exit

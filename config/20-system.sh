@@ -39,6 +39,7 @@ SystemdEnable systemd-networkd
 ## Wi-Fi
 if "${has_wifi:?}"; then
   AddPackage iwd # Internet Wireless Daemon
+  SystemdEnable iwd
 fi
 
 ## DNS
