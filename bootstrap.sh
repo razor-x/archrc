@@ -143,7 +143,7 @@ main() {
 
   log 'Bootstrapped' 'archrc'
 
-  log 'Run just apply before rebooting.' 'archrc'
+  log 'Run just apply --yes before rebooting.' 'archrc'
 }
 
 main

@@ -203,7 +203,7 @@ main() {
 
   log 'Provisioned' 'archrc'
   log "Entering as $username" 'Installed system'
-  log 'Run ./bootstrap.sh and just apply before rebooting.' 'archrc'
+  log 'Run ./bootstrap.sh and just apply --yes before rebooting.' 'archrc'
   exec arch-chroot -r /mnt su --login --session-command \
     'cd config/archrc && exec bash -i' "$username"
 }

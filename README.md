@@ -148,7 +148,7 @@ Run both commands before rebooting:
 
 ```console
 $ ./bootstrap.sh
-$ just apply
+$ just apply --yes
 ```
 
 `bootstrap.sh` saves the host's `fstab`.
