@@ -24,7 +24,8 @@ AddPackage sway # Tiling Wayland compositor and replacement for the i3 window ma
 AddPackage xdg-desktop-portal-gtk # A backend implementation for xdg-desktop-portal using GTK
 AddPackage xdg-desktop-portal-wlr # xdg-desktop-portal backend for wlroots
 
-## Interfaces
+## UI
+AddPackage fuzzel # Application launcher for wlroots based Wayland compositors
 AddPackage waybar # Highly customizable Wayland bar for Sway and Wlroots based compositors
 
 # Core
