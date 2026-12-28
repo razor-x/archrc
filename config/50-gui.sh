@@ -35,6 +35,10 @@ AddPackage wl-clipboard # Command-line copy/paste utilities for Wayland
 AddPackage wlr-randr # Utility to manage outputs of a Wayland compositor
 AddPackage xdg-utils # Command line tools that assist applications with a variety of desktop integration tasks
 
+## Screenshots
+AddPackage flameshot # Screenshot and annotation tool
+AddPackage grim # Screenshot utility for Wayland
+
 # Fonts
 
 AddPackage noto-fonts # Google Noto TTF fonts
