@@ -27,6 +27,7 @@ AddPackage python-pandas-datareader # Data readers extracted from the pandas cod
 AddPackage python-scipy # Open-source software for mathematics, science, and engineering
 AddPackage sqlite # A C library that implements an SQL database engine
 AddPackage tk # A windowing toolkit for use with tcl
+AddPackage usage # A specification for CLIs
 
 ## Native Modules
 AddPackage cmake # A cross-platform open-source make system

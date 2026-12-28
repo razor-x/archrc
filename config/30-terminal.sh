@@ -43,13 +43,21 @@ AddPackage fzf # Command-line fuzzy finder
 AddPackage less # A terminal based program for viewing text files
 AddPackage moreutils # A growing collection of the unix tools that nobody thought to write thirty years ago
 AddPackage ouch # A command line utility for easily compressing and decompressing files and directories
-AddPackage pastel # A command-line tool to generate, analyze, convert and manipulate colors
 AddPackage ripgrep # A search tool that combines the usability of ag with the raw speed of grep
 AddPackage ripgrep-all # rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc.
+AddPackage rlwrap # Adds readline-style editing and history to programs
 AddPackage sd # Intuitive find & replace
 AddPackage tree # A directory listing program displaying a depth indented list of files
 AddPackage zoxide # A smarter cd command for your terminal
+
+## Documents
+AddPackage poppler # PDF rendering library based on xpdf 3.0
 AddPackage --foreign pandoc-bin # Conversion between documentation formats
+
+## Graphics
+AddPackage imagemagick # An image viewing/manipulation program
+AddPackage pastel # A command-line tool to generate, analyze, convert and manipulate colors
+AddPackage resvg # SVG rendering library and CLI
 
 ## Documentation
 AddPackage man-db # A utility for reading man pages
