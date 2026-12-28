@@ -55,3 +55,5 @@ AddPackage hyprpwcenter # A GUI PipeWire control center
 
 ## Web
 AddPackage firefox # Fast, Private & Safe Web Browser
+AddPackage firefox-developer-edition # Fast, Private & Safe Web Browser (Developer Edition)
+AddPackage --foreign helium-browser-bin # Private, fast, and honest web browser based on Chromium (Latest/Stable)
