@@ -22,6 +22,10 @@ auth       optional     pam_gnome_keyring.so
 session    optional     pam_gnome_keyring.so auto_start
 EOF
 
+## Locking
+AddPackage swaylock # Screen locker for Wayland
+AddPackage swayidle # Idle management daemon for Wayland
+
 # Desktop
 
 ## Compositors
@@ -36,6 +40,7 @@ AddPackage xdg-desktop-portal-wlr # xdg-desktop-portal backend for wlroots
 AddPackage fuzzel # Application launcher for wlroots based Wayland compositors
 AddPackage lxqt-policykit # Graphical authentication agent for Polkit
 AddPackage mako # Lightweight notification daemon for Wayland
+AddPackage swaybg # Wallpaper tool for Wayland compositors
 AddPackage waybar # Highly customizable Wayland bar for Sway and Wlroots based compositors
 
 # Core
