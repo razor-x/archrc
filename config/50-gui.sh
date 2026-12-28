@@ -15,6 +15,13 @@ AddPackage greetd-tuigreet # A console UI greeter for greetd
 CopyFile /etc/greetd/config.toml
 SystemdEnable greetd
 
+# TODO: Switch to pass and pass-secret-service-bin and remove these PAM hooks.
+AddPackage gnome-keyring # Stores passwords and encryption keys
+cat >>"$(GetPackageOriginalFile greetd /etc/pam.d/greetd)" <<'EOF'
+auth       optional     pam_gnome_keyring.so
+session    optional     pam_gnome_keyring.so auto_start
+EOF
+
 # Desktop
 
 ## Compositors
