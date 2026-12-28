@@ -27,7 +27,9 @@ AddPackage xdg-desktop-portal-wlr # xdg-desktop-portal backend for wlroots
 # Core
 
 ## Utilities
+AddPackage wev # Wayland event viewer
 AddPackage wl-clipboard # Command-line copy/paste utilities for Wayland
+AddPackage wlr-randr # Utility to manage outputs of a Wayland compositor
 AddPackage xdg-utils # Command line tools that assist applications with a variety of desktop integration tasks
 
 # Fonts
