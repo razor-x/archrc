@@ -27,6 +27,7 @@ AddPackage xdg-desktop-portal-wlr # xdg-desktop-portal backend for wlroots
 
 ## UI
 AddPackage fuzzel # Application launcher for wlroots based Wayland compositors
+AddPackage lxqt-policykit # Graphical authentication agent for Polkit
 AddPackage mako # Lightweight notification daemon for Wayland
 AddPackage waybar # Highly customizable Wayland bar for Sway and Wlroots based compositors
 
