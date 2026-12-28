@@ -62,13 +62,14 @@ $ sudo pacman -S --needed qemu-desktop edk2-ovmf virt-manager
 
 2. Place a dated `archlinux-YYYY.MM.DD-x86_64.iso` in `$XDG_DATA_HOME/libvirt/media/`
    (default `~/.local/share/libvirt/media/`).
-3. Run `just make-vm <name>` as your regular user, or omit the name to be prompted.
-   The script boots the newest dated ISO, opens the console in `virt-manager`,
-   and returns the terminal prompt.
+3. Run `just vm <name>` as your regular user.
+   If the VM doesn't exist, confirm creation to boot the newest dated ISO.
+   Otherwise, the command starts the VM if it's shut off.
+   In both cases, it opens the console in `virt-manager`.
 
+- Run `just vm --create <name>` to skip the creation prompt.
+- Run `just vm --destroy <name>` to open the deletion dialog.
 - Run `just vm` to open Virtual Machine Manager.
-- Run `just vm <name>` to open the console and start the VM if it's shut off.
-- Run `just destroy-vm <name>` to delete a vm.
 
 ### Boot the installer
 

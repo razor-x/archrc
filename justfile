@@ -15,26 +15,10 @@ apply yes="":
     sudo pkgfile --update
     fish --command fish_update_completions
 
-make-vm name="":
-    ./tools/make-vm.sh {{ quote(name) }}
-
-vm name="":
-    #!/bin/bash
-    set -eu
-    name={{ quote(name) }}
-    uri=qemu:///session
-    if [[ -z $name ]]; then
-      exec virt-manager --fork --connect "$uri"
-    fi
-    state=$(LC_ALL=C virsh --connect "$uri" domstate "$name")
-    if [[ $state == 'shut off' ]]; then
-      virsh --connect "$uri" start "$name"
-    fi
-    virt-manager --fork --connect "$uri" --show-domain-console "$name"
-
-destroy-vm name:
-    virt-manager --fork --connect qemu:///session \
-        --show-domain-delete {{ quote(name) }}
+[arg('create', long, value='--create')]
+[arg('destroy', long, value='--destroy')]
+vm name="" create="" destroy="":
+    ./tools/vm.sh {{ quote(name) }} {{ create }} {{ destroy }}
 
 format:
     rumdl fmt .
