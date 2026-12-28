@@ -1,3 +1,7 @@
+[private]
+default:
+    @just --list
+
 save:
     aconfmgr --config config save
 
