@@ -43,6 +43,8 @@ AddPackage grim # Screenshot utility for Wayland
 # Fonts
 
 AddPackage noto-fonts # Google Noto TTF fonts
+AddPackage noto-fonts-cjk # Google Noto CJK fonts
+AddPackage noto-fonts-emoji # Google Noto Color Emoji font
 AddPackage ttf-firacode-nerd # Patched font Fira (Fura) Code from nerd fonts library
 
 # Applications
