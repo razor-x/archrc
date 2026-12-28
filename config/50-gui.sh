@@ -4,6 +4,7 @@ if ! "${has_gui:?}"; then
 fi
 
 # Libraries
+AddPackage libnotify # Library for sending desktop notifications
 AddPackage polkit # Application development toolkit for controlling system-wide privileges
 
 # Session
@@ -26,6 +27,7 @@ AddPackage xdg-desktop-portal-wlr # xdg-desktop-portal backend for wlroots
 
 ## UI
 AddPackage fuzzel # Application launcher for wlroots based Wayland compositors
+AddPackage mako # Lightweight notification daemon for Wayland
 AddPackage waybar # Highly customizable Wayland bar for Sway and Wlroots based compositors
 
 # Core
