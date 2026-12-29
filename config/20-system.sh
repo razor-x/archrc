@@ -31,10 +31,11 @@ CopyFile /etc/geoclue/conf.d/90-static.conf
 AddPackage darkman # Framework for dark-mode and light-mode transitions on Linux desktop
 
 ## Console
-AddPackage terminus-font # Monospace bitmap font (for X11 and console)
 AddPackage foot-terminfo # Extra non-standard terminfo files for foot, a Wayland terminal emulator
 AddPackage ghostty-terminfo # Terminfo for ghostty
 AddPackage kitty-terminfo # Terminfo for kitty, an OpenGL-based terminal emulator
+AddPackage rlwrap # Adds readline-style editing and history to programs
+AddPackage terminus-font # Monospace bitmap font (for X11 and console)
 CopyFile /etc/vconsole.conf
 
 ## Keyboard
@@ -94,6 +95,9 @@ AddPackage sudo # Give certain users the ability to run some commands as root
 CopyFile /etc/sudoers.d/00_defaults 440
 CopyFile /etc/sudoers.d/01_root 440
 CopyFile /etc/sudoers.d/02_commands 440
+
+## Polkit
+AddPackage polkit # Application development toolkit for controlling system-wide privileges
 
 ## PAM
 CopyFile /etc/security/faillock.conf

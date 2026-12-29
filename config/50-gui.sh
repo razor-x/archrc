@@ -3,9 +3,6 @@ if ! "${has_gui:?}"; then
   return 0
 fi
 
-# Libraries
-AddPackage polkit # Application development toolkit for controlling system-wide privileges
-
 # Session
 
 ## Greeter

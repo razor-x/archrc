@@ -34,7 +34,7 @@ AddPackage asciinema # Record and share terminal sessions
 AddPackage vhs # A tool for recording terminal GIFs
 AddPackage --foreign asciinema-agg-bin # asciinema gif generator (binary version)
 
-## Util
+## Tools
 AddPackage bat # Cat clone with syntax highlighting and git integration
 AddPackage bat-extras # Bash scripts that integrate bat with various command line tools
 AddPackage eza # A modern replacement for ls (community fork of exa)
@@ -42,10 +42,8 @@ AddPackage fd # Simple, fast and user-friendly alternative to find
 AddPackage fzf # Command-line fuzzy finder
 AddPackage less # A terminal based program for viewing text files
 AddPackage moreutils # A growing collection of the unix tools that nobody thought to write thirty years ago
-AddPackage ouch # A command line utility for easily compressing and decompressing files and directories
 AddPackage ripgrep # A search tool that combines the usability of ag with the raw speed of grep
 AddPackage ripgrep-all # rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc.
-AddPackage rlwrap # Adds readline-style editing and history to programs
 AddPackage sd # Intuitive find & replace
 AddPackage tree # A directory listing program displaying a depth indented list of files
 AddPackage zoxide # A smarter cd command for your terminal
@@ -99,6 +97,7 @@ AddPackage pinentry # Collection of simple PIN or passphrase entry dialogs which
 
 ## Archivers
 AddPackage 7zip # File archiver for extremely high compression
+AddPackage ouch # A command line utility for easily compressing and decompressing files and directories
 AddPackage unrar-free # Free utility to extract files from RAR archives
 AddPackage unzip # For extracting and viewing files in .zip archives
 AddPackage zip # Compressor/archiver for creating and modifying zipfiles
