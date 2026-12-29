@@ -1,0 +1,12 @@
+[Unit]
+Description=Enable Num Lock on virtual consoles 1 through 6
+Wants=getty-pre.target
+Before=getty-pre.target greetd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -ec 'for tty in /dev/tty{1..6}; do \
+    /usr/bin/setleds --default +num < "$$tty"; done'
+
+[Install]
+WantedBy=multi-user.target

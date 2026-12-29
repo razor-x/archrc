@@ -1,2 +1,0 @@
-ACTION=="add", SUBSYSTEM=="tty", KERNEL=="tty[1-6]", \
-  RUN+="/usr/bin/sh -c '/usr/bin/setleds --default +num < /dev/%k'"

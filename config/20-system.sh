@@ -39,7 +39,8 @@ CopyFile /etc/vconsole.conf
 
 ## Keyboard
 CopyFile /etc/udev/hwdb.d/90-matebook-keyboard.hwdb
-CopyFile /etc/udev/rules.d/90-numlock.rules
+CopyFile /etc/systemd/system/numlock.service
+SystemdEnable numlock
 
 ## Audio
 AddPackage pipewire-alsa # Low-latency audio/video router and processor - ALSA configuration

@@ -37,7 +37,9 @@ $ just apply
 ## Managing systemd units
 
 Declare units alongside their packages with `SystemdEnable` or `SystemdDisable`.
-Add custom units under `config/files/etc/systemd/system/` and declare each with `CopyFile`.
+For custom units and drop-ins, add the files under `config/files/etc/systemd/system/`
+and declare each with `CopyFile`.
+Leave enablement symlinks, aliases, and masks to `systemctl`.
 
 To disable a unit, replace `SystemdEnable` with `SystemdDisable`.
 Deleting the declaration leaves the unit in its current state.
