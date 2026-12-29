@@ -38,7 +38,9 @@ IgnorePath '/etc/subgid'
 IgnorePath '/etc/subgid-'
 IgnorePath '/etc/subuid'
 IgnorePath '/etc/subuid-'
-IgnorePath '/etc/systemd/system/*'
+IgnorePath '/etc/systemd/system/*.requires/*'
+IgnorePath '/etc/systemd/system/*.upholds/*'
+IgnorePath '/etc/systemd/system/*.wants/*'
 IgnorePath '/etc/systemd/user/*'
 IgnorePath '/etc/udev/hwdb.bin'
 IgnorePath '/etc/userdb'
@@ -46,3 +48,9 @@ IgnorePath '/lost+found'
 IgnorePath '/lost+found/*'
 IgnorePath '/usr/*'
 IgnorePath '/var/*'
+
+for unit in /etc/systemd/system/*; do
+  if [[ -L $unit ]]; then
+    IgnorePath "$unit"
+  fi
+done
