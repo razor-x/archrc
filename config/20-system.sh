@@ -22,6 +22,14 @@ sed --in-place \
 ## Time
 SystemdEnable systemd-timesyncd
 
+## Location
+AddPackage geoclue # Modular geoinformation service built on the D-Bus messaging system
+AddPackage libnotify # Library for sending desktop notifications
+CopyFile /etc/geoclue/conf.d/90-static.conf
+
+## Accessibility
+AddPackage darkman # Framework for dark-mode and light-mode transitions on Linux desktop
+
 ## Console
 AddPackage terminus-font # Monospace bitmap font (for X11 and console)
 AddPackage foot-terminfo # Extra non-standard terminfo files for foot, a Wayland terminal emulator

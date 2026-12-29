@@ -4,7 +4,6 @@ if ! "${has_gui:?}"; then
 fi
 
 # Libraries
-AddPackage libnotify # Library for sending desktop notifications
 AddPackage polkit # Application development toolkit for controlling system-wide privileges
 
 # Session
