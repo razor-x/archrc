@@ -64,9 +64,6 @@ AddPackage ttf-firacode-nerd # Patched font Fira (Fura) Code from nerd fonts lib
 AddPackage foot # Fast, lightweight, and minimalistic Wayland terminal emulator
 AddPackage kitty # A modern, hackable, featureful, OpenGL-based terminal emulator
 
-## Audio
-AddPackage hyprpwcenter # A GUI PipeWire control center
-
 ## Web
 AddPackage firefox # Fast, Private & Safe Web Browser
 AddPackage firefox-developer-edition # Fast, Private & Safe Web Browser (Developer Edition)
