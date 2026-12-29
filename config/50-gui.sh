@@ -8,6 +8,7 @@ fi
 ## Greeter
 AddPackage greetd # Generic greeter daemon
 AddPackage greetd-tuigreet # A console UI greeter for greetd
+AddPackage uwsm # A standalone Wayland session manager
 CopyFile /etc/greetd/config.toml
 SystemdEnable greetd
 
