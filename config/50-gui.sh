@@ -94,4 +94,5 @@ AddPackage kitty # A modern, hackable, featureful, OpenGL-based terminal emulato
 ## Web
 AddPackage firefox # Fast, Private & Safe Web Browser
 AddPackage firefox-developer-edition # Fast, Private & Safe Web Browser (Developer Edition)
+AddPackage hunspell-en_us # US English Hunspell dictionaries
 AddPackage --foreign helium-browser-bin # Private, fast, and honest web browser based on Chromium (Latest/Stable)
