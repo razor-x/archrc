@@ -18,6 +18,7 @@ AddPackage libffi # Portable foreign function interface library
 AddPackage libgit2 # A linkable library for Git
 AddPackage libyaml # YAML 1.1 library
 AddPackage perl-libwww # The World-Wide Web library for Perl
+AddPackage postgresql-libs # PostgreSQL client binaries and libraries
 AddPackage python-bottleneck # Fast NumPy array functions written in Cython
 AddPackage python-matplotlib # A python plotting library, making publication quality plots
 AddPackage python-numexpr # Fast numerical array expression evaluator for Python, NumPy, PyTables, pandas
