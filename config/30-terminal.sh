@@ -51,7 +51,9 @@ AddPackage tree # A directory listing program displaying a depth indented list o
 AddPackage zoxide # A smarter cd command for your terminal
 
 ## Documents
+AddPackage biber # A Unicode-capable BibTeX replacement for biblatex users
 AddPackage poppler # PDF rendering library based on xpdf 3.0
+AddPackage texlive-meta # Metapackage to install TeX Live
 AddPackage --foreign pandoc-bin # Conversion between documentation formats
 
 ## Graphics
