@@ -36,6 +36,7 @@ AddPackage xdg-desktop-portal-wlr # xdg-desktop-portal backend for wlroots
 
 ## UI
 AddPackage fuzzel # Application launcher for wlroots based Wayland compositors
+AddPackage gammastep # Adjust screen color temperature based on location and time of day
 AddPackage lxqt-policykit # Graphical authentication agent for Polkit
 AddPackage mako # Lightweight notification daemon for Wayland
 AddPackage swaybg # Wallpaper tool for Wayland compositors
@@ -44,6 +45,8 @@ AddPackage waybar # Highly customizable Wayland bar for Sway and Wlroots based c
 # Core
 
 ## Utilities
+AddPackage libappindicator # GTK 3 application indicators for the system tray
+AddPackage python-gobject # Python bindings for GLib/GObject/GIO/GTK
 AddPackage wev # Wayland event viewer
 AddPackage wl-clipboard # Command-line copy/paste utilities for Wayland
 AddPackage wlr-randr # Utility to manage outputs of a Wayland compositor
