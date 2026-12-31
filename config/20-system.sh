@@ -7,6 +7,10 @@ AddPackage linux # The Linux kernel and modules
 AddPackage linux-firmware # Firmware files for Linux - Default set
 AddPackage linux-headers # Headers and scripts for building modules for the Linux kernel
 
+## Storage
+AddPackage cryptsetup # Userspace tools for dm-crypt and LUKS
+AddPackage lvm2 # Logical Volume Manager 2 utilities
+
 ## Boot
 CopyFileTo "/etc/fstab.${hostname:?}" /etc/fstab
 CopyFileTo "/boot/loader/entries/arch.$hostname.conf" \
@@ -39,6 +43,7 @@ AddPackage terminus-font # Monospace bitmap font (for X11 and console)
 CopyFile /etc/vconsole.conf
 
 ## Keyboard
+AddPackage kbd # Keyboard and console utilities, including setleds
 CopyFile /etc/udev/hwdb.d/90-matebook-keyboard.hwdb
 CopyFile /etc/systemd/system/numlock.service
 SystemdEnable numlock
@@ -47,6 +52,7 @@ SystemdEnable numlock
 AddPackage brightnessctl # Lightweight brightness control tool
 
 ## Audio
+AddPackage pipewire # Low-latency audio/video router and processor
 AddPackage pipewire-alsa # Low-latency audio/video router and processor - ALSA configuration
 AddPackage pipewire-jack # Low-latency audio/video router and processor - JACK replacement
 AddPackage pipewire-pulse # Low-latency audio/video router and processor - PulseAudio replacement

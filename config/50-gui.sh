@@ -30,6 +30,7 @@ AddPackage mangowm # Lightweight, feature rich modern wayland compositor
 AddPackage sway # Tiling Wayland compositor and replacement for the i3 window manager
 
 ## Portals
+AddPackage xdg-desktop-portal # Desktop integration portals for sandboxed apps
 AddPackage xdg-desktop-portal-gtk # A backend implementation for xdg-desktop-portal using GTK
 AddPackage xdg-desktop-portal-wlr # xdg-desktop-portal backend for wlroots
 
