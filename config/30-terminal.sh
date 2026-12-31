@@ -136,6 +136,7 @@ AddPackage rclone # rsync for cloud storage
 AddPackage rsync # A fast and versatile file copying tool for remote and local files
 AddPackage traceroute # Tracks the route taken by packets over an IP network
 AddPackage whois # Intelligent WHOIS client
+AddPackage wol # Wake-on-LAN magic packet sender
 
 ## Audio
 AddPackage wiremix # A simple TUI audio mixer for PipeWire
