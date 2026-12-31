@@ -66,6 +66,13 @@ SystemdEnable cups.socket
 CopyFile /etc/systemd/network/10-dhcp.network
 SystemdEnable systemd-networkd
 
+## Bluetooth
+if "${has_bluetooth:?}"; then
+  AddPackage bluez # Daemons for the Bluetooth protocol stack
+  AddPackage bluez-utils # Bluetooth command-line utilities
+  SystemdEnable bluetooth.service
+fi
+
 ## Wi-Fi
 if "${has_wifi:?}"; then
   AddPackage iwd # Internet Wireless Daemon
