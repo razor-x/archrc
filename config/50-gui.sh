@@ -55,10 +55,43 @@ AddPackage grim # Screenshot utility for Wayland
 
 # Fonts
 
+## General
 AddPackage noto-fonts # Google Noto TTF fonts
 AddPackage noto-fonts-cjk # Google Noto CJK fonts
 AddPackage noto-fonts-emoji # Google Noto Color Emoji font
+AddPackage ttf-dejavu # Extended Bitstream Vera font family
+
+## Desktop
+AddPackage cantarell-fonts # Humanist sans serif font
+AddPackage inter-font # A typeface designed for user interfaces
+AddPackage ttf-opensans # Open Sans font family
+AddPackage ttf-roboto # Google's signature family of fonts
+AddPackage ttf-ubuntu-font-family # Ubuntu font family
+
+## Typography
+AddPackage adobe-source-sans-fonts # Adobe Source Sans
+AddPackage adobe-source-serif-fonts # Adobe Source Serif
+AddPackage tex-gyre-fonts # Substitute PostScript fonts in OpenType format
+AddPackage ttf-gentium-plus # Gentium Plus with extended Latin and Cyrillic support
+AddPackage ttf-ibm-plex # IBM Plex Mono, Sans, and Serif
+AddPackage ttf-lato # Lato sans serif font family
+
+## Programming
+AddPackage adobe-source-code-pro-fonts # Adobe Source Code Pro
 AddPackage ttf-firacode-nerd # Patched font Fira (Fura) Code from nerd fonts library
+AddPackage ttf-inconsolata # Inconsolata monospace font
+AddPackage ttf-jetbrains-mono # Typeface for developers, by JetBrains
+AddPackage ttf-monoid # A customisable coding font
+
+## Microsoft compatibility
+AddPackage ttf-caladea # Metric-compatible with Cambria
+AddPackage ttf-carlito # Metric-compatible with Calibri
+AddPackage ttf-liberation # Metric-compatible with Arial, Times New Roman, and Courier New
+IgnorePackage --foreign ttf-ms-win11
+
+## Icons
+AddPackage otf-font-awesome # Font Awesome icons
+AddPackage ttf-nerd-fonts-symbols-mono # Monospaced Nerd Fonts symbols
 
 # Applications
 
