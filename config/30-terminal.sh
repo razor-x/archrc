@@ -39,9 +39,11 @@ AddPackage bat # Cat clone with syntax highlighting and git integration
 AddPackage bat-extras # Bash scripts that integrate bat with various command line tools
 AddPackage eza # A modern replacement for ls (community fork of exa)
 AddPackage fd # Simple, fast and user-friendly alternative to find
+AddPackage figlet # A program for making large letters out of ordinary text
 AddPackage fzf # Command-line fuzzy finder
 AddPackage less # A terminal based program for viewing text files
 AddPackage moreutils # A growing collection of the unix tools that nobody thought to write thirty years ago
+AddPackage ponysay # Cowsay reimplementation for ponies
 AddPackage ripgrep # A search tool that combines the usability of ag with the raw speed of grep
 AddPackage ripgrep-all # rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc.
 AddPackage sd # Intuitive find & replace
