@@ -124,6 +124,7 @@ AddPackage caligula # A user-friendly, lightweight TUI for disk imaging
 AddPackage efivar # Tools and libraries to work with EFI variables
 AddPackage gptfdisk # A text-mode partitioning tool that works on GUID Partition Table (GPT) disks
 AddPackage lsof # Lists open files for running Unix processes
+AddPackage ntfsprogs # NTFS userspace utilities
 AddPackage usbutils # A collection of USB tools to query connected USB devices
 
 ## Network
