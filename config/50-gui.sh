@@ -62,6 +62,31 @@ AddPackage ttf-firacode-nerd # Patched font Fira (Fura) Code from nerd fonts lib
 
 # Applications
 
+## Documents
+AddPackage foliate # A simple and modern GTK eBook reader
+AddPackage zathura # Minimalistic document viewer
+AddPackage zathura-cb # Adds comic book support to zathura
+AddPackage zathura-djvu # Adds djvu support to zathura
+AddPackage zathura-pdf-poppler # Adds pdf support to zathura by using the poppler engine
+AddPackage zathura-ps # Adds ps support to zathura by using the libspectre library
+
+## Editors
+AddPackage neovide # No Nonsense Neovim Client in Rust
+
+## Graphics
+AddPackage swayimg # A lightweight image viewer for Wayland display servers
+
+## Media
+AddPackage mpv # a free, open source, and cross-platform media player
+AddPackage vlc # Free and open source cross-platform multimedia player and framework
+AddPackage vlc-plugin-ffmpeg # Free and open source cross-platform multimedia player and framework - FFMPEG plugins
+
+## Network
+AddPackage transmission-gtk # Fast, easy, and free BitTorrent client (GTK+ GUI)
+
+## Security
+AddPackage keepassxc # Cross-platform community-driven port of Keepass password manager
+
 ## Terminals
 AddPackage foot # Fast, lightweight, and minimalistic Wayland terminal emulator
 AddPackage kitty # A modern, hackable, featureful, OpenGL-based terminal emulator
