@@ -119,6 +119,7 @@ AddPackage procs # A modern replacement for ps written in Rust
 AddPackage zenith # Terminal system monitor with histograms
 
 ## Hardware
+AddPackage acpi # Client for battery, power, and thermal readings
 AddPackage caligula # A user-friendly, lightweight TUI for disk imaging
 AddPackage efivar # Tools and libraries to work with EFI variables
 AddPackage gptfdisk # A text-mode partitioning tool that works on GUID Partition Table (GPT) disks
