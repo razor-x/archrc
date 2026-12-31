@@ -52,6 +52,10 @@ AddPackage pipewire-jack # Low-latency audio/video router and processor - JACK r
 AddPackage pipewire-pulse # Low-latency audio/video router and processor - PulseAudio replacement
 AddPackage wireplumber # Session / policy manager implementation for PipeWire
 
+## Printing
+AddPackage cups # OpenPrinting CUPS daemon
+SystemdEnable cups.socket
+
 ## Network
 CopyFile /etc/systemd/network/10-dhcp.network
 SystemdEnable systemd-networkd
