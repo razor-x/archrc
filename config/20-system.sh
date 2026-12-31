@@ -43,6 +43,9 @@ CopyFile /etc/udev/hwdb.d/90-matebook-keyboard.hwdb
 CopyFile /etc/systemd/system/numlock.service
 SystemdEnable numlock
 
+## Backlight
+AddPackage brightnessctl # Lightweight brightness control tool
+
 ## Audio
 AddPackage pipewire-alsa # Low-latency audio/video router and processor - ALSA configuration
 AddPackage pipewire-jack # Low-latency audio/video router and processor - JACK replacement

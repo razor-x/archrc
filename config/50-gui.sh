@@ -46,6 +46,7 @@ AddPackage waybar # Highly customizable Wayland bar for Sway and Wlroots based c
 AddPackage wev # Wayland event viewer
 AddPackage wl-clipboard # Command-line copy/paste utilities for Wayland
 AddPackage wlr-randr # Utility to manage outputs of a Wayland compositor
+AddPackage wtype # xdotool type for wayland
 AddPackage xdg-utils # Command line tools that assist applications with a variety of desktop integration tasks
 
 ## Screenshots
