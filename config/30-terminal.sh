@@ -142,5 +142,13 @@ AddPackage traceroute # Tracks the route taken by packets over an IP network
 AddPackage whois # Intelligent WHOIS client
 AddPackage wol # Wake-on-LAN magic packet sender
 
-## Audio
+## Devices
+if "${has_bluetooth:?}"; then
+  AddPackage bluetui # TUI for managing Bluetooth devices
+fi
+
+if "${has_wifi:?}"; then
+  AddPackage impala # TUI for managing Wi-Fi
+fi
+
 AddPackage wiremix # A simple TUI audio mixer for PipeWire
